@@ -40,3 +40,4 @@ Después abre <http://localhost:4173>.
 - Legal: los textos están en `tools/plantillas/legal-*.html` y `tools/build-servicios.py` genera `privacidad`, `terminos`, `cookies` y `devoluciones`. Al cambiarlos, actualizar la fecha y `LEGAL_VERSION` en `script.js`. Cada solicitud lleva la fecha y la hora en que se marcó cada casilla: hay que conservar esos mensajes. Falta la razón social exacta.
 - Galería: una sección por carpeta de trabajo, sin mezclar fotos entre ellas. Las fotos están en `assets/trabajos/<foto>.webp` (y `-m.webp`, la pequeña); secciones, orden y textos, en `tools/galeria.json`. Tras cambiarlos, ejecutar `python tools/build-servicios.py`. Cantidades que cierran la cuadrícula: 5, 9, 13, 17 o 21. Ningún rostro reconocible.
 - `2aa69c941b5c2c5bc10c0a452d5f6dc3.txt`: clave de IndexNow, para avisar a Bing y otros buscadores cuando cambia el sitio. No borrar.
+- `google117331112bfb335e.html`: prueba de propiedad para Google Search Console. No borrar.
