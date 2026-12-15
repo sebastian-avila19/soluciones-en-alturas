@@ -12,8 +12,8 @@ SERVICIOS = [
         archivo='lavado-de-fachadas.html', nombre='Lavado de fachadas', corto='lavado', temas=['fachadas'], foto='pag-lavado', medidas=(898, 740),
         alt='Edificio con fachada curva de vidrio que refleja el cielo',
         titulo='Lavado de fachadas en Bogotá',
-        h1='Lavado de fachadas con acceso por cuerdas',
-        lead='Retiramos polvo, hollín y manchas de vidrios, ladrillo y revestimientos con operarios que descienden por cuerdas.',
+        h1='Lavado de fachadas con descenso por cuerdas',
+        lead='Retiramos polvo, hollín y manchas de vidrios, ladrillo y revestimientos mediante descenso por cuerdas, con personal certificado.',
         senales=['La fachada se ve opaca o con manchas de lluvia', 'Los vidrios altos no se alcanzan desde adentro', 'Se acerca una asamblea, una entrega o una visita importante', 'Se requiere lavar antes de pintar o reparar'],
         incluye=['Inspección previa del estado de la superficie', 'Lavado y retiro de residuos', 'Señalización de la zona de trabajo', 'Verificación final con el cliente'],
         faq=[('¿Cuánto tarda un lavado de fachada?', 'Depende de la altura, el área y el estado de la superficie. Con fotos o una visita indicamos un tiempo estimado en la propuesta.'), ('¿Hay que cerrar la entrada del edificio?', 'Normalmente no se cierra por completo. Demarcamos la zona y coordinamos horarios con la administración.'), ('¿Se puede trabajar fuera del horario comercial?', 'Sí. Los horarios se acuerdan con la administración y se incluyen en la propuesta.')],
@@ -26,7 +26,7 @@ SERVICIOS = [
         lead='Revisamos la superficie, sellamos y hacemos reparaciones menores antes de pintar, para un acabado duradero.',
         senales=['La pintura se descascara o perdió el color', 'Aparecen fisuras o humedad en los muros', 'El edificio necesita renovar su imagen', 'Hay muros altos sin acceso para andamio'],
         incluye=['Diagnóstico y preparación de la superficie', 'Reparaciones menores y sellado', 'Aplicación de pintura y remates', 'Revisión final con el cliente'],
-        faq=[('¿Conviene lavar la fachada antes de pintar?', 'Sí. La pintura se adhiere mejor sobre una superficie limpia. En la propuesta indicamos qué preparación requiere la fachada.'), ('¿Qué incluye la cotización?', 'El alcance del trabajo, materiales o insumos, personal, equipos de seguridad, tiempos estimados y valor.'), ('¿Trabajan solo con cuerdas?', 'Trabajamos con cuerdas o con maquinaria, como plataformas elevadoras, según el acceso que tenga el muro.')],
+        faq=[('¿Conviene lavar la fachada antes de pintar?', 'Sí. La pintura se adhiere mejor sobre una superficie limpia. En la propuesta indicamos qué preparación requiere la fachada.'), ('¿Qué incluye la cotización?', 'El alcance del trabajo, materiales o insumos, personal, equipos de seguridad, tiempos estimados y valor.'), ('¿Trabajan solo con descenso por cuerdas?', 'Realizamos el trabajo con descenso por cuerdas o con maquinaria, como plataformas elevadoras, según el acceso que tenga el muro.')],
         cta='Solicite el diagnóstico de su fachada'),
     dict(
         archivo='limpieza-de-cupulas.html', nombre='Limpieza de cúpulas', corto='cúpulas', temas=['cupulas'], foto='pag-cupulas', medidas=(870, 690),
@@ -35,7 +35,7 @@ SERVICIOS = [
         h1='Limpieza de cúpulas, claraboyas y cubiertas',
         lead='Limpiamos cúpulas, claraboyas y cubiertas de difícil acceso, e informamos el estado en que se encuentran.',
         senales=['El interior se ve más oscuro que antes', 'Hay suciedad acumulada en vidrios o tejas', 'Nadie ha revisado la cubierta en mucho tiempo', 'El acceso es difícil o inseguro para el personal propio'],
-        incluye=['Limpieza de la superficie', 'Revisión visual del estado', 'Recomendaciones de mantenimiento', 'Acceso con cuerdas, arnés y puntos de anclaje verificados'],
+        incluye=['Limpieza de la superficie', 'Revisión visual del estado', 'Recomendaciones de mantenimiento', 'Descenso por cuerdas con arnés y puntos de anclaje verificados'],
         faq=[('¿También limpian cubiertas metálicas?', 'Sí. Lavamos cubiertas y tejas, además de cúpulas y claraboyas de vidrio.'), ('¿Se requiere visita técnica?', 'En la mayoría de los casos sí, para evaluar accesos y puntos de anclaje. Con fotos podemos dar una primera orientación.'), ('¿El lugar puede seguir funcionando?', 'Demarcamos la zona que queda debajo del trabajo y coordinamos horarios para reducir molestias.')],
         cta='Solicite la evaluación de su cúpula o cubierta'),
     dict(

@@ -2,7 +2,7 @@
  {
   "id": "fachadas",
   "nombre": "Fachadas",
-  "resumen": "Lavado y mantenimiento de fachadas, con cuerdas o con plataforma elevadora.",
+  "resumen": "Lavado y mantenimiento de fachadas, con descenso por cuerdas o plataforma elevadora.",
   "fotos": [
    {
     "n": 1,
@@ -12,7 +12,7 @@
    },
    {
     "n": 2,
-    "t": "Operario descolgándose desde la cornisa sobre la avenida",
+    "t": "Operario iniciando el descenso por cuerdas desde la cornisa",
     "w": 1500,
     "h": 1250
    },
@@ -24,13 +24,13 @@
    },
    {
     "n": 4,
-    "t": "Botas de un operario suspendido sobre la calle",
+    "t": "Operario en descenso por cuerdas sobre la vía",
     "w": 1500,
     "h": 1122
    },
    {
     "n": 5,
-    "t": "Dos operarios lavando ventanales colgados de cuerdas",
+    "t": "Lavado de ventanales con descenso por cuerdas",
     "w": 1500,
     "h": 1471
    },
@@ -78,31 +78,31 @@
    },
    {
     "n": 13,
-    "t": "Baldes colgados junto al vidrio durante el lavado",
+    "t": "Insumos de lavado asegurados junto a la fachada",
     "w": 1500,
     "h": 1122
    },
    {
     "n": 14,
-    "t": "Cuerdas tendidas sobre una fachada de vidrio",
+    "t": "Líneas de descenso instaladas sobre una fachada de vidrio",
     "w": 1500,
     "h": 1122
    },
    {
     "n": 15,
-    "t": "Dos operarios bajando por la fachada de un edificio",
+    "t": "Dos operarios en descenso por la fachada de un edificio",
     "w": 1389,
     "h": 1500
    },
    {
     "n": 16,
-    "t": "Lavado nocturno de ventanales con cuerdas",
+    "t": "Lavado nocturno de ventanales con descenso por cuerdas",
     "w": 1125,
     "h": 1500
    },
    {
     "n": 17,
-    "t": "Operario suspendido frente a un ventanal de gran tamaño",
+    "t": "Operario en descenso frente a un ventanal de gran tamaño",
     "w": 1500,
     "h": 1125
    },
@@ -139,7 +139,7 @@
   "fotos": [
    {
     "n": 1,
-    "t": "Dos operarios pintando un muro alto colgados de cuerdas",
+    "t": "Pintura de un muro alto con descenso por cuerdas",
     "w": 1125,
     "h": 1500
    },
@@ -175,7 +175,7 @@
    },
    {
     "n": 7,
-    "t": "Trabajo con cuerdas visto desde abajo",
+    "t": "Descenso por cuerdas visto desde el nivel inferior",
     "w": 1125,
     "h": 1500
    },
@@ -193,7 +193,7 @@
    },
    {
     "n": 10,
-    "t": "Operario suspendido en un vacío interior",
+    "t": "Operario en descenso por un vacío interior",
     "w": 1125,
     "h": 1500
    },
@@ -205,7 +205,7 @@
    },
    {
     "n": 12,
-    "t": "Operario con balde colgado frente a una viga blanca",
+    "t": "Operario con insumos asegurados frente a una viga blanca",
     "w": 1125,
     "h": 1500
    },
@@ -235,7 +235,7 @@
    },
    {
     "n": 17,
-    "t": "Operario suspendido en un muro exterior",
+    "t": "Operario en descenso por un muro exterior",
     "w": 1125,
     "h": 1500
    },
