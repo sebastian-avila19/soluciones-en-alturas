@@ -141,8 +141,8 @@ const renderProjects = (id) => {
 
   const lista = document.createElement("ul");
   lista.className = "muro";
-  tema.fotos.forEach(([texto, ancho, alto, anchoMini], i) => {
-    const base = `assets/proyectos/${id}/${String(i + 1).padStart(2, "0")}`;
+  tema.fotos.forEach(([archivo, texto, ancho, alto, anchoMini], i) => {
+    const base = `assets/trabajos/${archivo}`;
     const item = document.createElement("li");
     const marco = document.createElement("div");
     marco.className = "media-frame";
@@ -166,7 +166,7 @@ const renderProjects = (id) => {
   prepararFotos(lista);
   const mas = projectGrid.parentElement.querySelector("[data-ver-mas]");
   if (mas) {
-    mas.hidden = false;
+    mas.hidden = tema.fotos.length <= 9;
     mas.textContent = `Ver las ${tema.fotos.length} fotos`;
   }
 };

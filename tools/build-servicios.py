@@ -9,7 +9,7 @@ BASE = 'https://sebastian-avila19.github.io/soluciones-en-alturas/'
 
 SERVICIOS = [
     dict(
-        archivo='lavado-de-fachadas.html', nombre='Lavado de fachadas', corto='lavado', temas=['fachadas'], foto='pag-lavado', medidas=(898, 740),
+        archivo='lavado-de-fachadas.html', nombre='Lavado de fachadas', corto='lavado', temas=['lavado'], foto='pag-lavado', medidas=(898, 740),
         alt='Edificio con fachada curva de vidrio que refleja el cielo',
         titulo='Lavado de fachadas en Bogotá',
         h1='Lavado de fachadas con descenso por cuerdas',
@@ -39,7 +39,7 @@ SERVICIOS = [
         faq=[('¿También limpian cubiertas metálicas?', 'Sí. Lavamos cubiertas y tejas, además de cúpulas y claraboyas de vidrio.'), ('¿Se requiere visita técnica?', 'En la mayoría de los casos sí, para evaluar accesos y puntos de anclaje. Con fotos podemos dar una primera orientación.'), ('¿El lugar puede seguir funcionando?', 'Demarcamos la zona que queda debajo del trabajo y coordinamos horarios para reducir molestias.')],
         cta='Solicite la evaluación de su cúpula o cubierta'),
     dict(
-        archivo='decoracion-navidena.html', nombre='Decoración navideña y corporativa', corto='navidad', temas=['arboles', 'fachadas-luz', 'interiores', 'figuras'], foto='pag-navidad', medidas=(1270, 1060),
+        archivo='decoracion-navidena.html', nombre='Decoración navideña y corporativa', corto='navidad', temas=['multiplaza', 'buenavista', 'puerto-principe', 'salitre', 'plaza-central', 'viva', 'costa-rica', 'otros', 'recientes', 'figuras'], foto='pag-navidad', medidas=(1270, 1060),
         alt='Árbol navideño y medallones luminosos suspendidos en el atrio de un centro comercial',
         titulo='Decoración navideña para centros comerciales y empresas en Bogotá',
         h1='Decoración navideña de gran formato',
@@ -75,25 +75,21 @@ barra = extraer(r'<nav class="action-bar".*?</nav>', index)
 GALERIA = {t['id']: t for t in json.loads(leer('tools/galeria.json'))}
 
 
-def mini(f):
-    """Ancho de la versión pequeña (NN-m.webp): 640 px de alto en verticales, 800 px de ancho en horizontales."""
-    return round(f['w'] * 640 / f['h']) if f['w'] <= f['h'] else min(800, f['w'])
-
-
 # Datos de la galería de la portada
 with open('galeria.js', 'w', encoding='utf-8', newline='\r\n') as salida:
     salida.write('// Generado por tools/build-servicios.py a partir de tools/galeria.json\nwindow.SEA_GALERIA=' + json.dumps(
-        [dict(id=t['id'], resumen=t['resumen'], fotos=[[f['t'], f['w'], f['h'], mini(f)] for f in t['fotos']]) for t in GALERIA.values()],
+        [dict(id=t['id'], resumen=t['resumen'], fotos=[[f['f'], f['t'], f['w'], f['h'], f['m']] for f in t['fotos']]) for t in GALERIA.values() if t['grupo']],
         ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
 def muro_html(t):
     items = []
     for i, f in enumerate(t['fotos']):
-        base = f'assets/proyectos/{t["id"]}/{f["n"]:02d}'
+        base = f'assets/trabajos/{f["f"]}'
         sizes = '(min-width:921px) 25vw, 50vw' if i else '(min-width:921px) 50vw, 100vw'
-        items.append(f'<li><div class="media-frame"><img src="{base}-m.webp" srcset="{base}-m.webp {mini(f)}w, {base}.webp {f["w"]}w" sizes="{sizes}" data-full="{base}.webp" alt="{escape(f["t"])}" width="{f["w"]}" height="{f["h"]}" loading="lazy" decoding="async" /></div></li>')
-    return '<ul class="muro" data-zoom>\n' + '\n'.join(items) + f'\n</ul>\n<div class="project-more"><button type="button" class="button button-line" data-ver-mas>Ver las {len(items)} fotos</button></div>'
+        items.append(f'<li><div class="media-frame"><img src="{base}-m.webp" srcset="{base}-m.webp {f["m"]}w, {base}.webp {f["w"]}w" sizes="{sizes}" data-full="{base}.webp" alt="{escape(f["t"])}" width="{f["w"]}" height="{f["h"]}" loading="lazy" decoding="async" /></div></li>')
+    mas = f'\n<div class="project-more"><button type="button" class="button button-line" data-ver-mas>Ver las {len(items)} fotos</button></div>' if len(items) > 9 else ''
+    return '<ul class="muro" data-zoom>\n' + '\n'.join(items) + '\n</ul>' + mas
 
 
 def fotos_html(s):
