@@ -52,6 +52,7 @@ SERVICIOS = [
         senales_titulo='Para quién es',
         incluye=['Diseño y propuesta de la decoración', 'Montaje en altura', 'Mantenimiento durante la temporada', 'Desmontaje al finalizar'],
         fotos=None,
+        clientes='Hacemos montajes navideños para empresas como <strong>La Meca S.A.S.</strong> y <strong>Dream S.A.S.</strong>, y también en contratos propios.',
         faq=[('¿Con cuánta anticipación se debe contratar?', 'Recomendamos contactarnos con varios meses de anticipación para diseñar, producir e instalar en los plazos previstos.'), ('¿Se encargan del desmontaje?', 'Sí. El desmontaje al finalizar la temporada hace parte del servicio.'), ('¿Decoran eventos que no son de Navidad?', 'Sí. También ambientamos eventos corporativos con iluminación y estructuras decorativas.')],
         cta='Planifique la decoración de su próxima temporada'),
 ]
@@ -86,6 +87,10 @@ def fotos_html(s):
         f'<div class="media-frame"><img src="{f}" data-full="{f}" alt="{escape(a)}" loading="lazy" decoding="async" /></div>'.replace(f'src="{f}"', f'src="assets/galeria/thumbs/{f.rsplit("/", 1)[1]}" srcset="assets/galeria/thumbs/{f.rsplit("/", 1)[1]} 400w, {f} 900w" sizes="(min-width:641px) 55vw, 80vw"', 1)
         for f, a in s['fotos'])
     return f'<section class="block" aria-label="Fotos del servicio">\n<div class="wrap"><h2>Proyectos</h2>\n<div class="photo-grid" data-zoom>\n{items}\n</div></div>\n</section>'
+
+
+def clientes_html(s):
+    return f'<section class="clients" aria-label="Para quién trabajamos"><p class="wrap">{s["clientes"]}</p></section>\n' if 'clientes' in s else ''
 
 
 for s in SERVICIOS:
@@ -146,7 +151,7 @@ for s in SERVICIOS:
 </ul></div>
 </div>
 </section>
-{fotos_html(s)}
+{clientes_html(s)}{fotos_html(s)}
 <section class="process">
 <div class="wrap"><h2>Cómo trabajamos</h2>
 <ol class="descent">
@@ -180,6 +185,42 @@ for s in SERVICIOS:
     open(s['archivo'], 'w', encoding='utf-8', newline='').write(html.replace('\n', '\r\n'))
     print('ok', s['archivo'])
 
-urls = [('', 'monthly', '1.0')] + [(s['archivo'], 'monthly', '0.8') for s in SERVICIOS] + [('privacidad.html', 'yearly', '0.3')]
+# Páginas legales: el texto se edita en tools/plantillas/legal-*.html
+LEGALES = [
+    ('privacidad', 'Política de tratamiento de datos personales', 'Cómo tratamos sus datos personales según la Ley 1581 de 2012.'),
+    ('terminos', 'Términos y condiciones', 'Condiciones de uso del sitio y de las solicitudes de cotización.'),
+    ('cookies', 'Política de cookies', 'Este sitio no usa cookies propias, de publicidad ni de medición.'),
+    ('devoluciones', 'Cancelación y devoluciones', 'Derecho de retracto, cancelaciones y devolución de dinero.'),
+]
+for nombre, titulo, descripcion in LEGALES:
+    html = f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{titulo} | S.E.A. Soluciones en Alturas</title>
+<meta name="description" content="{descripcion}" />
+<link rel="canonical" href="{BASE}{nombre}.html" />
+<meta name="theme-color" content="#0b2420" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="stylesheet" href="styles.css" />
+<script src="script.js" defer></script>
+</head>
+<body>
+{sprite}
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+{a_inicio(topbar)}<main id="contenido" class="block">
+<article class="wrap legal">
+{leer(f'tools/plantillas/legal-{nombre}.html')}</article>
+</main>
+{a_inicio(footer)}
+{a_inicio(barra)}
+</body>
+</html>
+'''
+    open(f'{nombre}.html', 'w', encoding='utf-8', newline='').write(html.replace('\n', '\r\n'))
+    print('ok', nombre)
+
+urls = [('', 'monthly', '1.0')] + [(s['archivo'], 'monthly', '0.8') for s in SERVICIOS] + [(f'{l[0]}.html', 'yearly', '0.3') for l in LEGALES]
 cuerpo = ''.join(f'  <url>\n    <loc>{BASE}{u}</loc>\n    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>\n' for u, c, p in urls)
 open('sitemap.xml', 'w', encoding='utf-8', newline='').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generado por tools/build-servicios.py. Al activar el dominio propio, cambiar BASE. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{cuerpo}</urlset>\n'.replace('\n', '\r\n'))

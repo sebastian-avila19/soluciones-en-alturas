@@ -19,7 +19,7 @@ window.gtag = function gtag() {
   window.dataLayer.push(arguments);
 };
 
-// GA4 solo se carga tras la primera interacción del usuario y si hay ID real.
+// GA4 solo se carga si hay ID real y la persona acepta el aviso. Al activarlo, actualizar cookies.html.
 const loadAnalytics = () => {
   if (!analyticsEnabled || window.__gaLoaded) return;
   window.__gaLoaded = true;
@@ -28,14 +28,30 @@ const loadAnalytics = () => {
   gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_ID}`;
   document.head.appendChild(gaScript);
   window.gtag("js", new Date());
-  window.gtag("config", GA4_ID, { anonymize_ip: true });
+  window.gtag("config", GA4_ID);
 };
-["pointerdown", "keydown", "scroll", "touchstart"].forEach((type) =>
-  window.addEventListener(type, loadAnalytics, { once: true, passive: true }),
-);
+if (analyticsEnabled) {
+  const choice = localStorage.getItem("sea-cookies");
+  if (choice === "si") loadAnalytics();
+  else if (!choice) {
+    const notice = document.createElement("div");
+    notice.className = "cookie-notice";
+    notice.setAttribute("role", "region");
+    notice.setAttribute("aria-label", "Aviso de cookies");
+    notice.innerHTML = '<p>¿Nos permite usar cookies para medir las visitas? <a href="cookies.html">Más información</a></p><button class="button" type="button" data-choice="no">Rechazar</button><button class="button" type="button" data-choice="si">Aceptar</button>';
+    notice.addEventListener("click", (event) => {
+      const answer = event.target.dataset?.choice;
+      if (!answer) return;
+      localStorage.setItem("sea-cookies", answer);
+      notice.remove();
+      if (answer === "si") loadAnalytics();
+    });
+    document.body.append(notice);
+  }
+}
 
 const trackEvent = (name, params = {}) => {
-  if (analyticsEnabled) window.gtag("event", name, params);
+  if (window.__gaLoaded) window.gtag("event", name, params);
 };
 
 document.addEventListener("click", (event) => {
@@ -409,10 +425,28 @@ const validateForm = () => {
 
   Object.entries(validators).forEach(([name, check]) => setError(name, check(String(data.get(name) || ""))));
   setError("consentimiento", data.get("consentimiento") ? "" : "Debe autorizar el tratamiento de datos para continuar.");
+  setError("terminos", data.get("terminos") ? "" : "Debe aceptar los términos y condiciones para continuar.");
 
   firstInvalid?.focus();
   return valid;
 };
+
+/* Registro de aceptación: viaja dentro de la solicitud para poder probar cuándo y qué aceptó la persona.
+   Al cambiar un documento legal, actualizar LEGAL_VERSION. */
+const LEGAL_VERSION = "2026-12-15";
+const acceptedAt = {};
+const bogotaTime = (date) =>
+  `${date.toLocaleString("sv-SE", { timeZone: "America/Bogota" })} (hora de Colombia)`;
+["consentimiento", "terminos"].forEach((name) =>
+  form?.elements[name]?.addEventListener("change", (event) => {
+    acceptedAt[name] = event.target.checked ? new Date() : null;
+  }),
+);
+const acceptanceRecord = () => [
+  `Autorizó el tratamiento de datos: ${bogotaTime(acceptedAt.consentimiento || new Date())}`,
+  `Aceptó los términos y condiciones: ${bogotaTime(acceptedAt.terminos || new Date())}`,
+  `Versión de los documentos: ${LEGAL_VERSION}`,
+];
 
 const buildFormMessage = () => {
   const data = new FormData(form);
@@ -423,7 +457,7 @@ const buildFormMessage = () => {
     `Inmueble: ${data.get("inmueble") || ""}`,
     `Pisos: ${(data.get("pisos") || "").trim()}`,
     `Detalles: ${(data.get("mensaje") || "").trim()}`,
-  ].filter((line) => !/: (null|undefined)?$/.test(line)).join("\n");
+  ].filter((line) => !/: (null|undefined)?$/.test(line)).concat("", acceptanceRecord()).join("\n");
 };
 
 form?.addEventListener("input", (event) => {
@@ -490,10 +524,12 @@ form?.addEventListener("submit", async (event) => {
   setFeedback("Enviando solicitud…", "pending");
 
   try {
+    const body = new FormData(form);
+    body.append("registro_aceptacion", acceptanceRecord().join(" | "));
     const response = await fetch(formEndpoint, {
       method: "POST",
       headers: { Accept: "application/json" },
-      body: new FormData(form),
+      body,
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     trackEvent("form_submit", { method: "email" });

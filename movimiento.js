@@ -40,6 +40,7 @@
 
     // Al bajar, la cámara cae hacia la calle
     gsap.set(".hero-second .clip>span", { yPercent: 130 });
+    gsap.set(".hero-second", { visibility: "visible" });
     gsap.timeline({ scrollTrigger: { trigger: ".hero-track", start: () => `top ${top()}px`, end: "bottom bottom", scrub: 0.7, invalidateOnRefresh: true } })
       .to(".street-fall", { scale: 2.25, ease: "power1.in", duration: 1 }, 0)
       .to(".ledge-fall", { scale: 1.24, yPercent: 4, ease: "none", duration: 1 }, 0)
