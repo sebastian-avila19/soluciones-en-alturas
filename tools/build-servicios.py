@@ -112,7 +112,7 @@ for s in SERVICIOS:
     wa = f'https://wa.me/573163851310?text={quote(mensaje)}'
     w, h = s['medidas']
     datos = {'@context': 'https://schema.org', '@graph': [
-        {'@type': 'Service', 'name': n, 'description': s['lead'], 'areaServed': {'@type': 'City', 'name': 'Bogotá'}, 'provider': {'@type': 'LocalBusiness', 'name': 'S.E.A. · Soluciones en Alturas', 'telephone': '+57 316 385 1310', 'url': BASE}},
+        {'@type': 'Service', 'name': n, 'description': s['lead'], 'areaServed': {'@type': 'City', 'name': 'Bogotá'}, 'provider': {'@type': 'LocalBusiness', 'name': 'Soluciones en Alturas', 'alternateName': 'S.E.A.', 'telephone': '+57 316 385 1310', 'url': BASE}},
         {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': BASE}, {'@type': 'ListItem', 'position': 2, 'name': n, 'item': BASE + s['archivo']}]},
         {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in s['faq']]}]}
     lista = lambda xs: '\n'.join(f'<li>{x}</li>' for x in xs)
@@ -121,13 +121,14 @@ for s in SERVICIOS:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{s['titulo']} | S.E.A.</title>
+<title>{s['titulo']} | Soluciones en Alturas</title>
 <meta name="description" content="{escape(s['lead'])} Cotice en Bogotá con S.E.A. Soluciones en Alturas." />
 <link rel="canonical" href="{BASE}{s['archivo']}" />
 <meta name="theme-color" content="#0b2420" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="Soluciones en Alturas" />
 <meta property="og:locale" content="es_CO" />
-<meta property="og:title" content="{s['titulo']} | S.E.A." />
+<meta property="og:title" content="{s['titulo']} | Soluciones en Alturas" />
 <meta property="og:description" content="{escape(s['lead'])}" />
 <meta property="og:url" content="{BASE}{s['archivo']}" />
 <meta property="og:image" content="{BASE}assets/og-image.jpg" />
@@ -210,7 +211,7 @@ for nombre, titulo, descripcion in LEGALES:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{titulo} | S.E.A. Soluciones en Alturas</title>
+<title>{titulo} | Soluciones en Alturas</title>
 <meta name="description" content="{descripcion}" />
 <link rel="canonical" href="{BASE}{nombre}.html" />
 <meta name="theme-color" content="#0b2420" />
@@ -232,6 +233,12 @@ for nombre, titulo, descripcion in LEGALES:
 '''
     open(f'{nombre}.html', 'w', encoding='utf-8', newline='').write(html.replace('\n', '\r\n'))
     print('ok', nombre)
+
+# Página de error: GitHub la sirve desde cualquier ruta, por eso lleva <base> y no se indexa.
+error = html.replace(f'<title>{titulo} |', '<title>Página no encontrada |').replace(f'<link rel="canonical" href="{BASE}{nombre}.html" />', f'<base href="{BASE}" />\n<meta name="robots" content="noindex" />').replace(descripcion, 'La página que busca no existe o cambió de dirección.')
+error = error.replace(leer(f'tools/plantillas/legal-{nombre}.html'), '<h1>No encontramos esa página</h1>\n<p>La dirección no existe o cambió. Desde el inicio puede ver los servicios y pedir una cotización.</p>\n<p><a class="button" href="index.html">Ir al inicio</a></p>\n')
+error = error.replace('href="#contenido"', f'href="{BASE}404.html#contenido"')
+open('404.html', 'w', encoding='utf-8', newline='').write(error.replace('\n', '\r\n'))
 
 urls = [('', 'monthly', '1.0')] + [(s['archivo'], 'monthly', '0.8') for s in SERVICIOS] + [(f'{l[0]}.html', 'yearly', '0.3') for l in LEGALES]
 cuerpo = ''.join(f'  <url>\n    <loc>{BASE}{u}</loc>\n    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>\n' for u, c, p in urls)
