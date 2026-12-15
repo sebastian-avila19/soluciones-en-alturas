@@ -1,10 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Al activar el dominio propio, cambiar las URL base. -->
+<!-- Generado por tools/build-servicios.py. Al activar el dominio propio, cambiar BASE. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://sebastian-avila19.github.io/soluciones-en-alturas/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sebastian-avila19.github.io/soluciones-en-alturas/lavado-de-fachadas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sebastian-avila19.github.io/soluciones-en-alturas/pintura-de-fachadas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sebastian-avila19.github.io/soluciones-en-alturas/limpieza-de-cupulas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sebastian-avila19.github.io/soluciones-en-alturas/decoracion-navidena.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sebastian-avila19.github.io/soluciones-en-alturas/privacidad.html</loc>

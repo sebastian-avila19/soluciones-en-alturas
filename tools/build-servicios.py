@@ -1,0 +1,185 @@
+"""Genera las cuatro páginas de servicio usando el encabezado, los íconos y el pie de index.html.
+Uso: python tools/build-servicios.py   (ejecutar tras cambiar index.html o los textos de este archivo)"""
+import json
+import re
+from html import escape
+from urllib.parse import quote
+
+BASE = 'https://sebastian-avila19.github.io/soluciones-en-alturas/'
+F = 'assets/galeria/fachadas-pintura/fachada-%s.webp'
+
+SERVICIOS = [
+    dict(
+        archivo='lavado-de-fachadas.html', nombre='Lavado de fachadas', corto='lavado', foto='pag-lavado', medidas=(898, 740),
+        alt='Edificio con fachada curva de vidrio que refleja el cielo',
+        titulo='Lavado de fachadas en Bogotá',
+        h1='Lavado de fachadas con acceso por cuerdas',
+        lead='Retiramos polvo, hollín y manchas de vidrios, ladrillo y revestimientos con operarios que descienden por cuerdas.',
+        senales=['La fachada se ve opaca o con manchas de lluvia', 'Los vidrios altos no se alcanzan desde adentro', 'Se acerca una asamblea, una entrega o una visita importante', 'Se requiere lavar antes de pintar o reparar'],
+        incluye=['Inspección previa del estado de la superficie', 'Lavado y retiro de residuos', 'Señalización de la zona de trabajo', 'Verificación final con el cliente'],
+        fotos=[(F % '243', 'Dos operarios limpiando ventanales suspendidos de cuerdas'), (F % '209', 'Fachada curva de vidrio que refleja el cielo'), (F % '004', 'Operario descendiendo por el costado de un edificio'), (F % '004', 'Operario con casco y arnés suspendido sobre una calle'), (F % '222', 'Botas y cuerdas de un operario suspendido junto a un ventanal'), (F % '241', 'Operario en la fachada de un edificio comercial')],
+        faq=[('¿Cuánto tarda un lavado de fachada?', 'Depende de la altura, el área y el estado de la superficie. Con fotos o una visita indicamos un tiempo estimado en la propuesta.'), ('¿Hay que cerrar la entrada del edificio?', 'Normalmente no se cierra por completo. Demarcamos la zona y coordinamos horarios con la administración.'), ('¿Se puede trabajar fuera del horario comercial?', 'Sí. Los horarios se acuerdan con la administración y se incluyen en la propuesta.')],
+        cta='Solicite la evaluación de su fachada'),
+    dict(
+        archivo='pintura-de-fachadas.html', nombre='Pintura y mantenimiento de fachadas', corto='pintura', foto='pag-pintura', medidas=(950, 760),
+        alt='Operario en plataforma elevadora frente a un muro exterior de gran tamaño',
+        titulo='Pintura y mantenimiento de fachadas en Bogotá',
+        h1='Pintura y mantenimiento de fachadas',
+        lead='Revisamos la superficie, sellamos y hacemos reparaciones menores antes de pintar, para un acabado duradero.',
+        senales=['La pintura se descascara o perdió el color', 'Aparecen fisuras o humedad en los muros', 'El edificio necesita renovar su imagen', 'Hay muros altos sin acceso para andamio'],
+        incluye=['Diagnóstico y preparación de la superficie', 'Reparaciones menores y sellado', 'Aplicación de pintura y remates', 'Revisión final con el cliente'],
+        fotos=[(F % '155', 'Dos operarios pintando un muro alto'), (F % '168', 'Muro blanco de gran tamaño con plataforma elevadora'), (F % '157', 'Operarios en un muro interior de gran altura'), (F % '156', 'Operarios con balde de pintura frente a un muro'), (F % '092', 'Operario sobre un muro exterior'), (F % '150', 'Dos operarios pintando un muro de gran altura')],
+        faq=[('¿Conviene lavar la fachada antes de pintar?', 'Sí. La pintura se adhiere mejor sobre una superficie limpia. En la propuesta indicamos qué preparación requiere la fachada.'), ('¿Qué incluye la cotización?', 'El alcance del trabajo, materiales o insumos, personal, equipos de seguridad, tiempos estimados y valor.'), ('¿Trabajan solo con cuerdas?', 'Trabajamos con cuerdas o con maquinaria, como plataformas elevadoras, según el acceso que tenga el muro.')],
+        cta='Solicite el diagnóstico de su fachada'),
+    dict(
+        archivo='limpieza-de-cupulas.html', nombre='Limpieza de cúpulas', corto='cúpulas', foto='pag-cupulas', medidas=(870, 690),
+        alt='Claraboya de vidrio de un centro comercial vista desde el interior',
+        titulo='Limpieza de cúpulas, claraboyas y cubiertas en Bogotá',
+        h1='Limpieza de cúpulas, claraboyas y cubiertas',
+        lead='Limpiamos cúpulas, claraboyas y cubiertas de difícil acceso, e informamos el estado en que se encuentran.',
+        senales=['El interior se ve más oscuro que antes', 'Hay suciedad acumulada en vidrios o tejas', 'Nadie ha revisado la cubierta en mucho tiempo', 'El acceso es difícil o inseguro para el personal propio'],
+        incluye=['Limpieza de la superficie', 'Revisión visual del estado', 'Recomendaciones de mantenimiento', 'Acceso con cuerdas, arnés y puntos de anclaje verificados'],
+        fotos=[(F % '096', 'Claraboya piramidal vista desde el interior'), (F % '306', 'Cubierta translúcida con estructura metálica'), (F % '018', 'Claraboya piramidal vista desde arriba'), (F % '200', 'Cubierta metálica durante su lavado'), (F % '293', 'Operario limpiando una cubierta metálica'), (F % '265', 'Cubierta metálica con un sector limpio junto a otro manchado')],
+        faq=[('¿También limpian cubiertas metálicas?', 'Sí. Lavamos cubiertas y tejas, además de cúpulas y claraboyas de vidrio.'), ('¿Se requiere visita técnica?', 'En la mayoría de los casos sí, para evaluar accesos y puntos de anclaje. Con fotos podemos dar una primera orientación.'), ('¿El lugar puede seguir funcionando?', 'Demarcamos la zona que queda debajo del trabajo y coordinamos horarios para reducir molestias.')],
+        cta='Solicite la evaluación de su cúpula o cubierta'),
+    dict(
+        archivo='decoracion-navidena.html', nombre='Decoración navideña y corporativa', corto='navidad', foto='pag-navidad', medidas=(1270, 1060),
+        alt='Árbol navideño y medallones luminosos suspendidos en el atrio de un centro comercial',
+        titulo='Decoración navideña para centros comerciales y empresas en Bogotá',
+        h1='Decoración navideña de gran formato',
+        lead='Diseñamos, instalamos y desmontamos árboles gigantes, iluminación de fachadas y escenografía para centros comerciales, edificios y empresas.',
+        senales=['Centros comerciales y plazas', 'Edificios corporativos y residenciales', 'Locales y fachadas comerciales', 'Eventos y salones empresariales'],
+        senales_titulo='Para quién es',
+        incluye=['Diseño y propuesta de la decoración', 'Montaje en altura', 'Mantenimiento durante la temporada', 'Desmontaje al finalizar'],
+        fotos=None,
+        faq=[('¿Con cuánta anticipación se debe contratar?', 'Recomendamos contactarnos con varios meses de anticipación para diseñar, producir e instalar en los plazos previstos.'), ('¿Se encargan del desmontaje?', 'Sí. El desmontaje al finalizar la temporada hace parte del servicio.'), ('¿Decoran eventos que no son de Navidad?', 'Sí. También ambientamos eventos corporativos con iluminación y estructuras decorativas.')],
+        cta='Planifique la decoración de su próxima temporada'),
+]
+
+
+def leer(ruta):
+    return open(ruta, encoding='utf-8', newline='').read().replace('\r\n', '\n')
+
+
+def extraer(patron, texto):
+    return re.search(patron, texto, re.S).group(0)
+
+
+def a_inicio(html):
+    """Los enlaces #seccion del encabezado y el pie deben volver a la página principal."""
+    return re.sub(r'href="#(?!i-)([\w-]+)"', lambda m: 'href="index.html"' if m[1] == 'inicio' else f'href="index.html#{m[1]}"', html)
+
+
+index = leer('index.html')
+sprite = extraer(r'<svg width="0" height="0".*?</svg>(?=\s*<a class="skip-link")', index)
+topbar = extraer(r'<header class="site-header".*?(?=<main)', index)
+footer = extraer(r'<footer class="site-footer">.*?</footer>', index)
+flotante = extraer(r'<a\s+class="wa-float".*?</a>', index)
+barra = extraer(r'<nav class="action-bar".*?</nav>', index)
+galeria_navidad = leer('tools/plantillas/galeria-navidad.html')
+
+
+def fotos_html(s):
+    if s['fotos'] is None:
+        return f'<section id="navidad" class="block" aria-label="Galería de decoración navideña">\n<div class="wrap"><h2>Proyectos</h2></div>\n{galeria_navidad}</section>'
+    items = '\n'.join(
+        f'<div class="media-frame"><img src="{f}" data-full="{f}" alt="{escape(a)}" loading="lazy" decoding="async" /></div>'.replace(f'src="{f}"', f'src="assets/galeria/thumbs/{f.rsplit("/", 1)[1]}" srcset="assets/galeria/thumbs/{f.rsplit("/", 1)[1]} 400w, {f} 900w" sizes="(min-width:641px) 55vw, 80vw"', 1)
+        for f, a in s['fotos'])
+    return f'<section class="block" aria-label="Fotos del servicio">\n<div class="wrap"><h2>Proyectos</h2>\n<div class="photo-grid" data-zoom>\n{items}\n</div></div>\n</section>'
+
+
+for s in SERVICIOS:
+    n = s['nombre']
+    cotizar = f'index.html?servicio={quote(n)}#contacto-formulario'
+    mensaje = f'Hola S.E.A., quiero cotizar {n.lower()}.'
+    wa = f'https://wa.me/573163851310?text={quote(mensaje)}'
+    w, h = s['medidas']
+    datos = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Service', 'name': n, 'description': s['lead'], 'areaServed': {'@type': 'City', 'name': 'Bogotá'}, 'provider': {'@type': 'LocalBusiness', 'name': 'S.E.A. · Soluciones en Alturas', 'telephone': '+57 316 385 1310', 'url': BASE}},
+        {'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': 'Inicio', 'item': BASE}, {'@type': 'ListItem', 'position': 2, 'name': n, 'item': BASE + s['archivo']}]},
+        {'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': r}} for q, r in s['faq']]}]}
+    lista = lambda xs: '\n'.join(f'<li>{x}</li>' for x in xs)
+    html = f'''<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{s['titulo']} | S.E.A.</title>
+<meta name="description" content="{escape(s['lead'])} Cotice en Bogotá con S.E.A. Soluciones en Alturas." />
+<link rel="canonical" href="{BASE}{s['archivo']}" />
+<meta name="theme-color" content="#0b2420" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_CO" />
+<meta property="og:title" content="{s['titulo']} | S.E.A." />
+<meta property="og:description" content="{escape(s['lead'])}" />
+<meta property="og:url" content="{BASE}{s['archivo']}" />
+<meta property="og:image" content="{BASE}assets/og-image.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="styles.css" />
+<script>/* movimiento solo si el equipo lo aguanta */(function(n,d){{if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&!(n.connection&&n.connection.saveData)&&(n.deviceMemory||8)>2&&!matchMedia("(max-height:480px)").matches)d.className+=" gs"}})(navigator,document.documentElement)</script>
+<script src="script.js" defer></script>
+<script type="application/ld+json">{json.dumps(datos, ensure_ascii=False)}</script>
+</head>
+<body data-wa-message="{escape(mensaje)}">
+{sprite}
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+{a_inicio(topbar)}<main id="contenido">
+<section class="page-hero">
+<div class="page-hero-copy">
+<nav class="crumbs" aria-label="Ruta"><a href="index.html">Inicio</a> / {n}</nav>
+<h1>{s['h1']}</h1>
+<p>{s['lead']}</p>
+<div class="actions"><a class="button button-dark" href="{cotizar}">Cotizar este servicio</a><a class="link" href="{wa}" target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a></div>
+</div>
+<img src="assets/sitio/{s['foto']}.webp" alt="{s['alt']}" width="{w}" height="{h}" fetchpriority="high" />
+</section>
+<section class="block">
+<div class="wrap two-col">
+<div><h2>{s.get('senales_titulo', 'Cuándo se requiere')}</h2><ul class="rules">
+{lista(s['senales'])}
+</ul></div>
+<div><h2>Qué incluye</h2><ul class="rules">
+{lista(s['incluye'])}
+</ul></div>
+</div>
+</section>
+{fotos_html(s)}
+<section class="process">
+<div class="wrap"><h2>Cómo trabajamos</h2>
+<ol class="descent">
+<li><h3>Solicitud</h3><p>Recibimos la información del inmueble y las fotos disponibles.</p></li>
+<li><h3>Evaluación</h3><p>Revisamos accesos, anclajes y estado de la superficie.</p></li>
+<li><h3>Propuesta</h3><p>Entregamos por escrito el alcance, los tiempos y el valor.</p></li>
+<li><h3>Entrega</h3><p>Trabajamos con la zona señalizada y cerramos con una revisión conjunta.</p></li>
+</ol></div>
+</section>
+<section class="block questions">
+<div class="wrap split"><h2>Preguntas frecuentes</h2>
+<div class="faq-list" data-faq-list>
+{chr(10).join(f'<details{" open" if i == 0 else ""}><summary>{q}</summary><p>{r}</p></details>' for i, (q, r) in enumerate(s['faq']))}
+</div></div>
+</section>
+<section class="service-cta">
+<div class="wrap"><h2>{s['cta']}</h2><a class="button" href="{cotizar}">Cotizar este servicio</a></div>
+</section>
+<section class="others">
+<div class="wrap"><ul class="other-services" aria-label="Otros servicios">
+{chr(10).join(f'<li><a href="{x["archivo"]}">{x["nombre"]}</a></li>' for x in SERVICIOS if x is not s)}
+</ul></div>
+</section>
+</main>
+{a_inicio(footer)}
+{re.sub(r'href="#contacto-formulario"', f'href="{cotizar}"', re.sub(r'href="https://wa[^"]*"', f'href="{wa}"', barra))}
+{re.sub(r'href="https://wa[^"]*"', f'href="{wa}"', flotante)}
+</body>
+</html>
+'''
+    open(s['archivo'], 'w', encoding='utf-8', newline='').write(html.replace('\n', '\r\n'))
+    print('ok', s['archivo'])
+
+urls = [('', 'monthly', '1.0')] + [(s['archivo'], 'monthly', '0.8') for s in SERVICIOS] + [('privacidad.html', 'yearly', '0.3')]
+cuerpo = ''.join(f'  <url>\n    <loc>{BASE}{u}</loc>\n    <changefreq>{c}</changefreq>\n    <priority>{p}</priority>\n  </url>\n' for u, c, p in urls)
+open('sitemap.xml', 'w', encoding='utf-8', newline='').write(f'<?xml version="1.0" encoding="UTF-8"?>\n<!-- Generado por tools/build-servicios.py. Al activar el dominio propio, cambiar BASE. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{cuerpo}</urlset>\n'.replace('\n', '\r\n'))

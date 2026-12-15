@@ -1,4 +1,4 @@
-﻿# S.E.A. · Soluciones en Alturas
+# S.E.A. · Soluciones en Alturas
 
 Landing page responsive para Soluciones en Alturas, construida con HTML, CSS y JavaScript vanilla para mantenerla rápida, accesible y fácil de desplegar en cualquier hosting estático.
 
@@ -16,8 +16,7 @@ Después abre <http://localhost:4173>.
 
 - `index.html`: contenido semántico, navegación y secciones de la landing.
 - `styles.css`: identidad visual, layout responsive y estados de accesibilidad.
-- `script.js`: menú móvil y comportamiento del encabezado.
-- `assets/models/human.glb`: modelo humano GLB utilizado por el visor; mientras no exista, la sección muestra únicamente el placeholder “Modelo holográfico pendiente”.
+- `script.js`: menú móvil, galerías, formulario y carga del movimiento.
 - `assets/logo.png`: logo oficial de S.E.A.
 - `assets/trabajos/`: fotografías de operaciones y trabajos en alturas tomadas de la página temporal de la empresa.
 - `assets/proyectos/`: imágenes aportadas para mostrar infraestructura, fachadas, iluminación y trabajos en altura.
@@ -28,10 +27,15 @@ Después abre <http://localhost:4173>.
 
 **Probar en local:** `python -m http.server 4173` y abrir http://127.0.0.1:4173/
 
-**Pendientes `[COMPLETAR]`:** endpoint de Formspree (`data-endpoint` del formulario) · ID de GA4 (`GA4_ID` en `script.js`) · entidad certificadora, norma, ARL/póliza y condiciones de pago (sección «Cómo trabajamos» y FAQ) · casos de estudio, cifras (`#cifras`) y testimonios (`#testimonios`, ocultos con `hidden`) · NIT, dirección y fecha en `privacidad.html`.
+**Datos pendientes del titular:** razón social y NIT en `privacidad.html` (con revisión legal) · URL de Formspree en `data-endpoint` del formulario (opcional; vacío = WhatsApp o correo del cliente) · ID de GA4 (`GA4_ID` en `script.js`, opcional).
 
-**Fotos reales a subir (WebP):** hero 1920×1080 (`overrides.css`, `.hero-photo`), 4 fotos de servicios 800×600 (tarjetas en `#servicios`), galería de Navidad y antes/después de casos. Cada espacio tiene un comentario HTML indicando qué foto va.
+**Secciones por activar:** casos de estudio, cifras, testimonios y documentos PDF se retiraron del HTML público porque solo tenían textos de relleno. La plantilla está en el commit `b154d7c`; recuperarla cuando haya datos reales.
 
 **Dominio propio:** cambiar canonical, og:url, og:image, JSON-LD, `sitemap.xml` y `robots.txt`.
 
-- `tools/inline-css.py`: tras editar `styles.css` u `overrides.css` ejecutar `python tools/inline-css.py` para regenerar el CSS en línea de `index.html` (mejora LCP).
+- `tools/inline-css.py`: tras editar `styles.css` ejecutar `python tools/inline-css.py` para regenerar el CSS en línea de `index.html` (mejora LCP).
+- `tools/build-servicios.py`: genera las cuatro páginas de servicio y `sitemap.xml` con el encabezado y el pie de `index.html`. Los textos se editan en ese archivo; ejecutarlo tras cambiar `index.html`. No editar esas páginas a mano.
+- Diseño: bermellón (`--sun`), verde pino (`--ink`), menta (`--fog`) y amarillo de taxi (`--taxi`), tomados de la foto de portada. Una sola familia tipográfica, Archivo variable (licencia OFL). Todo está en `styles.css`.
+- Movimiento: `movimiento.js` con GSAP 3.15.1, ScrollTrigger y SplitText, alojados en `assets/vendor/` (licencia: https://gsap.com/standard-license; conservar los encabezados). `script.js` los carga solo si la página tiene la clase `gs`, que no se pone con poca memoria, ahorro de datos, movimiento reducido o pantallas muy bajas. Sin GSAP la página queda completa y quieta.
+- Portada: `assets/sitio/calle.webp` (avenida vacía), `v-*.webp` (carros recortados) y `cornisa.webp` (operario y muro). `calle` y `cornisa` deben conservar el mismo encuadre. El pintor de "Cómo trabajamos" es `pintor.webp`.
+- Privacidad: no se publican rostros de operarios ni de visitantes. Revisar cada foto nueva antes de subirla.

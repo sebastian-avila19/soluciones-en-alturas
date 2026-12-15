@@ -1,4 +1,5 @@
 const WHATSAPP_NUMBER = "573163851310";
+const CONTACT_EMAIL = "solucionesenalturasessas@gmail.com";
 // Analítica: reemplazar por el ID real de GA4 (formato G-XXXXXXXXXX). Mientras diga [COMPLETAR] no se carga nada.
 const GA4_ID = "[COMPLETAR]";
 
@@ -6,6 +7,7 @@ const header = document.querySelector("[data-header]");
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lowPower = reducedMotion || navigator.connection?.saveData || (navigator.deviceMemory || 8) <= 2;
 
 const whatsappUrl = (message) =>
   `https://wa.me/${WHATSAPP_NUMBER}${message ? `?text=${encodeURIComponent(message)}` : ""}`;
@@ -94,52 +96,63 @@ const photo = (src, alt, title, text) => ({ src, alt, title, text });
 const FACHADAS = "assets/galeria/fachadas-pintura/";
 const ELECTRICOS = "assets/galeria/electricos/"; // solo fotos de iluminación decorativa
 
+const NAVIDAD = "assets/navidad/";
+
 const projectCategories = {
   fachadas: {
-    summary: "Lavado, limpieza y mantenimiento de fachadas con acceso por cuerdas.",
+    summary: "Lavado y mantenimiento de fachadas, vidrios y estructuras exteriores.",
     items: [
-      photo(FACHADAS + "fachada-004.webp", "Operario descendiendo con cuerdas por el costado de un edificio", "Acceso por cuerdas en fachada", "Intervención vertical sin andamios."),
-      photo(FACHADAS + "fachada-006.webp", "Operario con casco trabajando suspendido en la fachada de un edificio", "Acceso por cuerdas en fachada", "Trabajo suspendido con protocolos."),
-      photo(FACHADAS + "fachada-027.webp", "Operarios con casco verde trabajando en el vacío de un centro comercial", "Patio de centro comercial", "Limpieza en vacíos y patios interiores."),
-      photo(FACHADAS + "fachada-030.webp", "Operario suspendido con cuerdas en un patio interior", "Limpieza en vacíos", "Acceso a zonas sin plataforma."),
-      photo(FACHADAS + "fachada-123.webp", "Operarios trabajando en la fachada de un centro comercial en horario nocturno", "Fachada nocturna", "Intervención fuera de horario comercial."),
+      photo(FACHADAS + "fachada-243.webp", "Dos operarios suspendidos de cuerdas frente a los ventanales de un edificio", "Limpieza de ventanales", "Fachada de edificio comercial."),
+      photo("assets/sitio/portada.webp", "Seis operarios suspendidos de cuerdas sobre una gran superficie blanca", "Gran superficie curva", "Equipo de seis personas en cuerdas."),
+      photo(FACHADAS + "fachada-209.webp", "Fachada curva de vidrio que refleja el cielo", "Fachada de vidrio", "Edificio con fachada curva."),
+      photo(FACHADAS + "fachada-222.webp", "Botas y cuerdas de un operario suspendido sobre la calle junto a un ventanal", "Lavado de ventanales", "Operario suspendido sobre la calle."),
+      photo(FACHADAS + "fachada-004.webp", "Operario con casco blanco visto desde arriba mientras baja hacia la avenida", "Descenso por cuerdas", "Fachada sobre avenida."),
+      photo("assets/sitio/equipo.webp", "Arnés, guantes y cuerdas de un operario suspendido sobre una calle", "Trabajo suspendido", "Acceso a fachada sin andamios."),
+      photo(FACHADAS + "fachada-241.webp", "Operario junto a un aviso vertical en la fachada de un edificio", "Acceso vertical", "Fachada de edificio comercial."),
     ],
   },
   pintura: {
-    summary: "Pintura y renovación de fachadas y estructuras con acabados duraderos.",
+    summary: "Pintura y renovación de muros y fachadas.",
     items: [
-      photo(FACHADAS + "fachada-145.webp", "Operarios con cuerdas pintando un muro blanco", "Pintura de muro", "Preparación y aplicación en altura."),
-      photo(FACHADAS + "fachada-150.webp", "Operario suspendido renovando un muro blanco", "Renovación de muro", "Pintura en altura con cuerdas."),
-      photo(FACHADAS + "fachada-153.webp", "Operarios pintando un muro con tarro de pintura roja", "Trabajo con cuerdas", "Equipo y materiales en altura."),
-      photo(FACHADAS + "fachada-156.webp", "Operario terminando el acabado de un muro exterior", "Acabado en muro", "Cuidado del detalle."),
-      photo(FACHADAS + "fachada-168.webp", "Muro blanco pintado con equipo de acceso en altura", "Muro con canasta", "Equipos de acceso para grandes superficies."),
+      photo(FACHADAS + "fachada-157.webp", "Dos operarios trabajando en un muro interior de gran altura", "Muro interior", "Trabajo en horario nocturno."),
+      photo(FACHADAS + "fachada-155.webp", "Dos operarios suspendidos pintando un muro alto", "Pintura de muro alto", "Aplicación desde cuerdas."),
+      photo(FACHADAS + "fachada-168.webp", "Muro blanco de gran tamaño con un operario en plataforma elevadora", "Muro exterior", "Trabajo con plataforma elevadora."),
+      photo(FACHADAS + "fachada-092.webp", "Operario suspendido sobre un muro exterior", "Fachada exterior", "Intervención puntual sobre muro."),
+      photo(FACHADAS + "fachada-156.webp", "Operarios con balde de pintura suspendidos frente a un muro", "Renovación de muro", "Equipo y materiales en altura."),
     ],
   },
   cupulas: {
-    summary: "Limpieza y mantenimiento de cúpulas y cubiertas de difícil acceso.",
+    summary: "Cúpulas, claraboyas, cubiertas y estructuras altas.",
     items: [
-      photo(FACHADAS + "fachada-018.webp", "Claraboya piramidal de vidrio vista desde arriba", "Claraboya desde arriba", "Acceso a cubiertas y claraboyas."),
-      photo(FACHADAS + "fachada-017.webp", "Claraboya piramidal de vidrio sobre una cubierta", "Claraboya piramidal", "Limpieza de vidrio en cubierta."),
-      photo(FACHADAS + "fachada-101.webp", "Claraboyas de vidrio con marcos rojos", "Claraboya de vidrio", "Limpieza de vidrios de difícil acceso."),
-      photo(FACHADAS + "fachada-107.webp", "Cúpula arqueada de vidrio sobre un edificio", "Cúpula arqueada", "Mantenimiento de estructuras curvas."),
-      photo(FACHADAS + "fachada-112.webp", "Operario sobre una cúpula de vidrio", "Trabajo sobre vidrio", "Intervención segura en cubierta."),
-      photo(FACHADAS + "fachada-197.webp", "Cubierta metálica limpia", "Cubierta metálica", "Lavado de cubiertas."),
-      photo(FACHADAS + "fachada-293.webp", "Operario limpiando una cubierta con cepillo", "Limpieza de cubierta", "Limpieza manual de superficies."),
-      photo(FACHADAS + "fachada-201.webp", "Operario en la estructura metálica de una cubierta", "Estructura de cubierta", "Trabajo en cerchas y estructuras."),
+      photo(ELECTRICOS + "electrico-175.webp", "Cubierta de vidrio y estructura metálica vistas desde lo alto", "Cubierta de vidrio", "Estructura de centro comercial."),
+      photo(FACHADAS + "fachada-306.webp", "Cubierta translúcida con estructura metálica vista desde abajo", "Cubierta translúcida", "Estructura metálica de gran altura."),
+      photo(FACHADAS + "fachada-096.webp", "Claraboya piramidal de vidrio vista desde el interior", "Claraboya", "Vista desde el interior."),
+      photo(FACHADAS + "fachada-265.webp", "Cubierta metálica con un sector limpio junto a otro manchado", "Antes y después", "Sector limpio y sector pendiente."),
+      photo(FACHADAS + "fachada-018.webp", "Claraboya piramidal de vidrio vista desde arriba", "Claraboya desde arriba", "Acceso por cubierta."),
+      photo(FACHADAS + "fachada-200.webp", "Cubierta metálica durante su lavado con cepillo y manguera", "Lavado de cubierta", "Limpieza con cepillo y agua."),
+      photo(FACHADAS + "fachada-293.webp", "Operario limpiando una cubierta metálica con cepillo", "Limpieza de cubierta", "Limpieza manual de superficies."),
+      photo(FACHADAS + "fachada-204.webp", "Operario en la estructura metálica de un techo alto", "Estructura de techo", "Trabajo en cerchas metálicas."),
     ],
   },
   decoracion: {
-    summary: "Decoración navideña y corporativa: iluminación, estructuras y motivos instalados en altura.",
+    summary: "Árboles, iluminación y escenografía para centros comerciales, empresas y eventos.",
     items: [
-      photo(ELECTRICOS + "electrico-003.webp", "Salón con cortinas de luces blancas colgantes sobre las mesas", "Salón iluminado", "Decoración corporativa y de eventos."),
-      photo(ELECTRICOS + "electrico-004.webp", "Columnas forradas con cadenas de luces en un patio", "Columnas iluminadas", "Iluminación de columnas."),
-      photo(ELECTRICOS + "electrico-006.webp", "Aro de luces con cortinas colgantes en un salón", "Aros de luces", "Estructuras luminosas suspendidas."),
-      photo(ELECTRICOS + "electrico-008.webp", "Esferas y cortinas de luces en un salón de eventos", "Salón de eventos", "Ambientación de espacios corporativos."),
-      photo(ELECTRICOS + "electrico-025.webp", "Estrella luminosa armada con luces cálidas", "Estrella luminosa", "Motivos luminosos de gran formato."),
-      photo(ELECTRICOS + "electrico-038.webp", "Operarios armando un árbol de luces", "Árbol de luces", "Árboles navideños de gran formato."),
-      photo(ELECTRICOS + "electrico-040.webp", "Manguera de luces cálidas desenrollada para montaje", "Manguera luminosa", "Material para iluminación decorativa."),
-      photo(FACHADAS + "fachada-044.webp", "Cadena de luces colgando por una fachada interior mientras un operario trabaja", "Luces en fachada", "Instalación de luces en altura."),
-      photo(FACHADAS + "fachada-312.webp", "Rollo de manguera de luces encendido", "Manguera luminosa", "Pruebas de iluminación previas al montaje."),
+      photo(NAVIDAD + "atrio-medallones.webp", "Árbol navideño y medallones luminosos suspendidos en el atrio de un centro comercial", "Atrio con medallones", "Figuras luminosas suspendidas."),
+      photo(NAVIDAD + "fachada-esquina-luces.webp", "Edificio esquinero con cortinas de luces doradas y borde azul", "Fachada esquinera", "Cortinas de luz y contorno."),
+      photo(NAVIDAD + "claraboya-corona.webp", "Claraboya de un centro comercial con corona navideña y cascadas de luces", "Claraboya decorada", "Corona y cascadas de luz."),
+      photo(NAVIDAD + "arbol-atrio.webp", "Árbol navideño de gran formato con esferas rojas y doradas en un centro comercial", "Árbol de atrio", "Esferas rojas y doradas."),
+      photo(NAVIDAD + "columnas-simetria.webp", "Columnas altas envueltas en luces en una plazoleta de comidas", "Columnas iluminadas", "Plazoleta de comidas."),
+      photo(NAVIDAD + "atrio-balcon.webp", "Medallones y estrellas luminosas suspendidos vistos desde el balcón", "Decoración suspendida", "Vista desde el segundo nivel."),
+      photo(NAVIDAD + "columnas-luz.webp", "Columnas de gran altura cubiertas de luces blancas", "Luces en columnas", "Iluminación interior en altura."),
+      photo(NAVIDAD + "arbol-iluminado-noche.webp", "Árbol navideño gigante iluminado al anochecer", "Árbol gigante", "Montaje exterior iluminado."),
+      photo(NAVIDAD + "edificio-cortinas.webp", "Edificio comercial con cortinas de luces verticales", "Cortinas de luz", "Iluminación de fachada."),
+      photo(NAVIDAD + "oso-baston.webp", "Escenografía con oso gigante, bastón de caramelo y muñecos de nieve", "Escenografía interior", "Punto de fotos para visitantes."),
+      photo(NAVIDAD + "fachada-curva.webp", "Fachada curva con cortina de luces", "Fachada iluminada", "Luces en bordes y ventanas."),
+      photo(NAVIDAD + "arbol-rojo-interior.webp", "Árbol navideño con flores rojas en un centro comercial", "Árbol interior", "Decoración de atrio."),
+      photo(NAVIDAD + "figuras-luminosas.webp", "Bastón de caramelo y regalo gigantes hechos con luces", "Figuras luminosas", "Motivos de gran formato."),
+      photo(NAVIDAD + "centro-comercial-noche.webp", "Centro comercial iluminado de noche", "Centro comercial", "Iluminación de accesos."),
+      photo(NAVIDAD + "atrio-arco.webp", "Atrio con arco decorativo y árboles nevados", "Atrio decorado", "Arco y árboles nevados."),
+      photo(ELECTRICOS + "electrico-008.webp", "Salón con esferas y cortinas de luces", "Evento corporativo", "Ambientación de salón."),
     ],
   },
 };
@@ -193,8 +206,8 @@ const renderProjects = (categoryKey, keepCount) => {
     const img = document.createElement("img");
     const thumb = "assets/galeria/thumbs/" + item.src.split("/").pop();
     img.src = thumb;
-    img.srcset = `${thumb} 400w, ${item.src} 900w`;
-    img.sizes = "(min-width:1024px) 25vw, (min-width:600px) 50vw, 100vw";
+    if (!lowPower) img.srcset = `${thumb} 400w, ${item.src} 900w`; // en gama baja basta la miniatura
+    img.sizes = "(min-width:921px) 55vw, 80vw";
     img.alt = item.alt;
     img.loading = "lazy";
     img.decoding = "async";
@@ -326,9 +339,9 @@ if (waFloat) {
   const messages = {
     servicio: "Hola S.E.A., quiero cotizar un servicio en alturas.",
     navidad: "Hola S.E.A., quiero cotizar un proyecto de decoración navideña.",
-    general: "Hola S.E.A., quiero información sobre sus servicios.",
+    general: document.body.dataset.waMessage || "Hola S.E.A., quiero información sobre sus servicios.",
   };
-  const sectionTopics = { inicio: "servicio", servicios: "servicio", navidad: "navidad" };
+  const sectionTopics = document.body.dataset.waMessage ? {} : { inicio: "servicio", servicios: "servicio", "proyecto-destacado": "navidad" };
 
   const setTopic = (topic) => {
     waFloat.href = whatsappUrl(messages[topic] || messages.general);
@@ -345,6 +358,16 @@ if (waFloat) {
       { rootMargin: "-45% 0px -45% 0px", threshold: 0 },
     );
     document.querySelectorAll("main > section[id]").forEach((section) => topicObserver.observe(section));
+
+    // No tapar los botones del formulario
+    const contact = document.querySelector("#contacto-formulario");
+    const actionBar = document.querySelector("[data-action-bar]");
+    if (contact) {
+      new IntersectionObserver(([entry]) => {
+        waFloat.classList.toggle("is-tucked", entry.isIntersecting);
+        actionBar?.classList.toggle("is-tucked", entry.isIntersecting);
+      }).observe(contact);
+    }
   }
 
   // Entrada suave tras la primera carga (respeta prefers-reduced-motion vía CSS).
@@ -363,10 +386,8 @@ const setFeedback = (message, state) => {
 };
 
 const validators = {
-  nombre: (value) => (value.trim().length >= 2 ? "" : "Escribe tu nombre o el de tu empresa."),
-  correo: (value) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? "" : "Escribe un correo válido, por ejemplo nombre@empresa.com."),
-  telefono: (value) => (value.replace(/\D/g, "").length >= 7 ? "" : "Escribe un teléfono válido con al menos 7 dígitos."),
-  mensaje: (value) => (value.trim().length >= 10 ? "" : "Cuéntanos brevemente tu proyecto (mínimo 10 caracteres)."),
+  nombre: (value) => (value.trim().length >= 2 ? "" : "Indique su nombre o el de la empresa."),
+  telefono: (value) => (value.replace(/\D/g, "").length >= 7 ? "" : "Indique un teléfono válido de al menos 7 dígitos."),
 };
 
 const validateForm = () => {
@@ -387,7 +408,7 @@ const validateForm = () => {
   };
 
   Object.entries(validators).forEach(([name, check]) => setError(name, check(String(data.get(name) || ""))));
-  setError("consentimiento", data.get("consentimiento") ? "" : "Debes autorizar el tratamiento de datos para continuar.");
+  setError("consentimiento", data.get("consentimiento") ? "" : "Debe autorizar el tratamiento de datos para continuar.");
 
   firstInvalid?.focus();
   return valid;
@@ -398,10 +419,10 @@ const buildFormMessage = () => {
   return [
     `Hola S.E.A., quiero cotizar: ${data.get("servicio") || "un servicio"}.`,
     `Nombre o empresa: ${data.get("nombre")}`,
-    `Correo: ${data.get("correo")}`,
     `Teléfono: ${data.get("telefono")}`,
-    `Servicio: ${data.get("servicio")}`,
-    `Proyecto: ${data.get("mensaje")}`,
+    `Inmueble: ${data.get("inmueble") || ""}`,
+    `Pisos: ${(data.get("pisos") || "").trim()}`,
+    `Detalles: ${(data.get("mensaje") || "").trim()}`,
   ].filter((line) => !/: (null|undefined)?$/.test(line)).join("\n");
 };
 
@@ -413,43 +434,63 @@ form?.addEventListener("input", (event) => {
   target.setAttribute("aria-invalid", "false");
 });
 
-whatsappFormButton?.addEventListener("click", () => {
+// Sin endpoint, el botón principal envía por WhatsApp; con endpoint, por correo automático.
+const formEndpoint = form?.dataset.endpoint || "";
+const emailFormButton = document.querySelector("[data-form-email]");
+if (formEndpoint) {
+  const submit = form.querySelector("[data-submit]");
+  if (submit) submit.textContent = "Enviar solicitud";
+  if (emailFormButton) emailFormButton.hidden = true;
+  if (whatsappFormButton) whatsappFormButton.hidden = false;
+}
+
+emailFormButton?.addEventListener("click", () => {
   if (!validateForm()) {
-    setFeedback("Revisa los campos marcados.", "error");
+    setFeedback("Revise los campos marcados.", "error");
+    return;
+  }
+  trackEvent("form_submit", { method: "mailto" });
+  const subject = `Solicitud de cotización: ${form.elements["servicio"].value}`;
+  window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildFormMessage().replace(/\n/g, "\r\n"))}`;
+  setFeedback(`Abrimos su correo con la solicitud lista para enviar. Si no se abre, escríbanos a ${CONTACT_EMAIL}.`, "success");
+});
+
+const sendByWhatsApp = () => {
+  if (!validateForm()) {
+    setFeedback("Revise los campos marcados.", "error");
     return;
   }
   trackEvent("form_submit", { method: "whatsapp" });
   window.open(whatsappUrl(buildFormMessage()), "_blank", "noopener,noreferrer");
-  setFeedback("Abrimos WhatsApp con tu solicitud para que la envíes.", "success");
-});
+  setFeedback("Abrimos WhatsApp con su solicitud. Solo falta presionar enviar.", "success");
+};
+whatsappFormButton?.addEventListener("click", sendByWhatsApp);
 
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (!formEndpoint) {
+    if (!form.elements["empresa_web"]?.value) sendByWhatsApp();
+    return;
+  }
   if (!validateForm()) {
-    setFeedback("Revisa los campos marcados.", "error");
+    setFeedback("Revise los campos marcados.", "error");
     return;
   }
 
   if (form.elements["empresa_web"]?.value) return; // honeypot: bots
 
-  const endpoint = form.dataset.endpoint || "";
   const submitButton = form.querySelector('button[type="submit"]');
   const fallbackToWhatsApp = (reason) => {
-    setFeedback(`${reason} Abrimos WhatsApp para que no pierdas tu solicitud.`, "error");
+    setFeedback(`${reason} Abrimos WhatsApp para que no pierda su solicitud.`, "error");
     window.open(whatsappUrl(buildFormMessage()), "_blank", "noopener,noreferrer");
   };
-
-  if (!endpoint || endpoint.includes("COMPLETAR")) {
-    fallbackToWhatsApp("El envío por correo no está disponible por ahora.");
-    return;
-  }
 
   submitButton?.setAttribute("disabled", "");
   submitButton?.setAttribute("aria-busy", "true");
   setFeedback("Enviando solicitud…", "pending");
 
   try {
-    const response = await fetch(endpoint, {
+    const response = await fetch(formEndpoint, {
       method: "POST",
       headers: { Accept: "application/json" },
       body: new FormData(form),
@@ -457,7 +498,7 @@ form?.addEventListener("submit", async (event) => {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     trackEvent("form_submit", { method: "email" });
     form.reset();
-    setFeedback("¡Gracias! Recibimos tu solicitud. Te respondemos en horario laboral.", "success");
+    setFeedback("Gracias. Recibimos su solicitud. Respondemos en horario laboral.", "success");
   } catch (error) {
     fallbackToWhatsApp("No pudimos enviar el formulario.");
   } finally {
@@ -467,84 +508,6 @@ form?.addEventListener("submit", async (event) => {
 });
 
 document.querySelector("[data-current-year]")?.append(String(new Date().getFullYear()));
-
-/* ---------- Partículas de nieve (sección Navidad) ---------- */
-const holidayCanvas = document.querySelector("[data-holiday-canvas]");
-const isMobileViewport = window.matchMedia("(max-width: 700px)").matches;
-if (holidayCanvas && !reducedMotion && !isMobileViewport) {
-  const context = holidayCanvas.getContext("2d");
-  const particles = [];
-  let width = 0;
-  let height = 0;
-  let holidayVisible = false;
-
-  const resizeCanvas = () => {
-    const ratio = window.devicePixelRatio || 1;
-    width = holidayCanvas.offsetWidth;
-    height = holidayCanvas.offsetHeight;
-    holidayCanvas.width = Math.floor(width * ratio);
-    holidayCanvas.height = Math.floor(height * ratio);
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  };
-
-  const createParticles = () => {
-    particles.length = 0;
-    for (let index = 0; index < 55; index += 1) {
-      particles.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        radius: Math.random() * 2.4 + 0.8,
-        speedY: Math.random() * 0.8 + 0.35,
-        drift: Math.random() * 0.8 - 0.4,
-        alpha: Math.random() * 0.6 + 0.2,
-      });
-    }
-  };
-
-  const drawParticles = () => {
-    context.clearRect(0, 0, width, height);
-    particles.forEach((particle) => {
-      particle.y += particle.speedY;
-      particle.x += Math.sin(particle.y * 0.01) * particle.drift;
-      if (particle.y > height + 10) {
-        particle.y = -10;
-        particle.x = Math.random() * width;
-      }
-
-      context.beginPath();
-      context.fillStyle = `rgba(255,255,255,${particle.alpha})`;
-      context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-      context.fill();
-    });
-  };
-
-  const loop = () => {
-    if (holidayVisible) drawParticles();
-    requestAnimationFrame(loop);
-  };
-
-  resizeCanvas();
-  createParticles();
-  loop();
-
-  window.addEventListener("resize", () => {
-    resizeCanvas();
-    createParticles();
-  });
-
-  const holidaySection = document.querySelector("#navidad");
-  if (holidaySection) {
-    new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          holidayVisible = entry.isIntersecting;
-        });
-      },
-      { threshold: 0.1 },
-    ).observe(holidaySection);
-  }
-}
-
 
 // Preselecciona el servicio al pulsar "Cotizar este servicio"
 document.querySelectorAll("[data-service]").forEach((link) => {
@@ -572,16 +535,6 @@ if ("IntersectionObserver" in window && navLinks.length) {
   navLinks.forEach((a) => { const t = document.querySelector(a.getAttribute("href")); if (t) navObserver.observe(t); });
 }
 
-// Aparición suave al hacer scroll (respeta prefers-reduced-motion)
-if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  const revealObserver = new IntersectionObserver((entries, obs) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  document.querySelectorAll(".service-card, .case-card, .process-steps li, .holiday-card").forEach((el) => {
-    el.classList.add("reveal");
-    revealObserver.observe(el);
-  });
-}
 // Preselección por URL (?servicio=...) desde las páginas de servicio
 {
   const wanted = new URLSearchParams(location.search).get("servicio");
@@ -595,7 +548,7 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 ;(() => {
   function iniciarGaleriaNavidad() {
     const fotos = document.querySelectorAll(
-      "#navidad .holiday-gallery .media-frame img"
+      "#navidad .holiday-gallery .media-frame img, [data-zoom] .media-frame img"
     );
 
     if (!fotos.length || document.getElementById("sea-holiday-dialog")) {
@@ -716,3 +669,81 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
     iniciarGaleriaNavidad();
   }
 })();
+
+// Mensaje de temporada: de septiembre a noviembre, la Navidad del año; después, la siguiente.
+{
+  const title = document.querySelector("[data-season-title]");
+  if (title) {
+    const now = new Date();
+    const month = now.getMonth();
+    title.textContent = month >= 8 && month <= 10
+      ? "Aún está a tiempo de decorar esta Navidad"
+      : `Reserve la decoración para la Navidad ${now.getFullYear() + (month === 11 ? 1 : 0)}`;
+  }
+}
+
+// Puntos interactivos sobre la foto de seguridad
+document.querySelectorAll("[data-gear]").forEach((gear) => {
+  const title = gear.querySelector("[data-gear-title]");
+  const text = gear.querySelector("[data-gear-text]");
+  const spots = Array.from(gear.querySelectorAll("button"));
+  const show = (spot) => {
+    spots.forEach((s) => s.setAttribute("aria-pressed", String(s === spot)));
+    title.textContent = spot.getAttribute("aria-label");
+    text.textContent = spot.dataset.text;
+  };
+  spots.forEach((spot) => {
+    spot.addEventListener("click", () => show(spot));
+    spot.addEventListener("pointerenter", () => show(spot));
+    spot.addEventListener("focus", () => show(spot));
+  });
+});
+
+/* ---------- Movimiento (GSAP) ----------
+   La clase "gs" la pone index.html solo en equipos con memoria suficiente, sin ahorro de datos
+   y sin movimiento reducido. Si GSAP no carga, se quita y la página queda completa pero quieta. */
+const root = document.documentElement;
+if (root.classList.contains("gs")) {
+  const still = () => root.classList.replace("gs", "is-lite");
+  const load = (src) => new Promise((ok, no) => {
+    const tag = document.createElement("script");
+    Object.assign(tag, { src, async: false, onload: ok, onerror: no });
+    document.head.append(tag);
+  });
+  Promise.all(["assets/vendor/gsap.min.js", "assets/vendor/ScrollTrigger.min.js", "assets/vendor/SplitText.min.js", "movimiento.js"].map(load)).catch(still);
+} else root.classList.add("is-lite");
+document.querySelectorAll(".faq-list details").forEach((d) => d.addEventListener("toggle", () => document.dispatchEvent(new Event("sea:alto"))));
+
+const setHeaderHeight = () => document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
+if (header) {
+  setHeaderHeight();
+  window.addEventListener("resize", setHeaderHeight);
+}
+
+// El botón flotante no tapa las escenas que ya traen su propio botón de cotizar
+const floatButton = document.querySelector(".wa-float");
+if (floatButton && "IntersectionObserver" in window) {
+  const scenes = new Set();
+  const sceneObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => scenes[entry.isIntersecting ? "add" : "delete"](entry.target));
+    floatButton.classList.toggle("is-scene", scenes.size > 0);
+  }, { rootMargin: "-60% 0px -10% 0px" });
+  document.querySelectorAll(".hero, .panels, [data-build], .footer-word").forEach((el) => sceneObserver.observe(el));
+}
+
+// Cotización: la foto corresponde al servicio elegido
+const quotePhoto = document.querySelector("[data-quote-photo]");
+if (quotePhoto && form) {
+  const names = ["alto-lavado", "alto-pintura", "alto-cupulas", "alto-navidad", "hero-descenso"];
+  const select = form.elements["servicio"];
+  const sync = () => {
+    const name = names[select.selectedIndex] || names[4];
+    if (quotePhoto.src.endsWith(`/${name}.webp`)) return;
+    quotePhoto.removeAttribute("srcset");
+    quotePhoto.src = `assets/sitio/${name}.webp`;
+    quotePhoto.alt = `Trabajo de S.E.A.: ${select.value.toLowerCase()}`;
+  };
+  select.addEventListener("change", sync);
+  document.querySelectorAll("[data-service]").forEach((link) => link.addEventListener("click", () => setTimeout(sync)));
+  sync();
+}
