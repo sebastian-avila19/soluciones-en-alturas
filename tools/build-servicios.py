@@ -6,44 +6,40 @@ from html import escape
 from urllib.parse import quote
 
 BASE = 'https://sebastian-avila19.github.io/soluciones-en-alturas/'
-F = 'assets/galeria/fachadas-pintura/fachada-%s.webp'
 
 SERVICIOS = [
     dict(
-        archivo='lavado-de-fachadas.html', nombre='Lavado de fachadas', corto='lavado', foto='pag-lavado', medidas=(898, 740),
+        archivo='lavado-de-fachadas.html', nombre='Lavado de fachadas', corto='lavado', temas=['fachadas'], foto='pag-lavado', medidas=(898, 740),
         alt='Edificio con fachada curva de vidrio que refleja el cielo',
         titulo='Lavado de fachadas en Bogotá',
         h1='Lavado de fachadas con acceso por cuerdas',
         lead='Retiramos polvo, hollín y manchas de vidrios, ladrillo y revestimientos con operarios que descienden por cuerdas.',
         senales=['La fachada se ve opaca o con manchas de lluvia', 'Los vidrios altos no se alcanzan desde adentro', 'Se acerca una asamblea, una entrega o una visita importante', 'Se requiere lavar antes de pintar o reparar'],
         incluye=['Inspección previa del estado de la superficie', 'Lavado y retiro de residuos', 'Señalización de la zona de trabajo', 'Verificación final con el cliente'],
-        fotos=[(F % '243', 'Dos operarios limpiando ventanales suspendidos de cuerdas'), (F % '209', 'Fachada curva de vidrio que refleja el cielo'), (F % '004', 'Operario descendiendo por el costado de un edificio'), (F % '004', 'Operario con casco y arnés suspendido sobre una calle'), (F % '222', 'Botas y cuerdas de un operario suspendido junto a un ventanal'), (F % '241', 'Operario en la fachada de un edificio comercial')],
         faq=[('¿Cuánto tarda un lavado de fachada?', 'Depende de la altura, el área y el estado de la superficie. Con fotos o una visita indicamos un tiempo estimado en la propuesta.'), ('¿Hay que cerrar la entrada del edificio?', 'Normalmente no se cierra por completo. Demarcamos la zona y coordinamos horarios con la administración.'), ('¿Se puede trabajar fuera del horario comercial?', 'Sí. Los horarios se acuerdan con la administración y se incluyen en la propuesta.')],
         cta='Solicite la evaluación de su fachada'),
     dict(
-        archivo='pintura-de-fachadas.html', nombre='Pintura y mantenimiento de fachadas', corto='pintura', foto='pag-pintura', medidas=(950, 760),
+        archivo='pintura-de-fachadas.html', nombre='Pintura y mantenimiento de fachadas', corto='pintura', temas=['pintura'], foto='pag-pintura', medidas=(950, 760),
         alt='Operario en plataforma elevadora frente a un muro exterior de gran tamaño',
         titulo='Pintura y mantenimiento de fachadas en Bogotá',
         h1='Pintura y mantenimiento de fachadas',
         lead='Revisamos la superficie, sellamos y hacemos reparaciones menores antes de pintar, para un acabado duradero.',
         senales=['La pintura se descascara o perdió el color', 'Aparecen fisuras o humedad en los muros', 'El edificio necesita renovar su imagen', 'Hay muros altos sin acceso para andamio'],
         incluye=['Diagnóstico y preparación de la superficie', 'Reparaciones menores y sellado', 'Aplicación de pintura y remates', 'Revisión final con el cliente'],
-        fotos=[(F % '155', 'Dos operarios pintando un muro alto'), (F % '168', 'Muro blanco de gran tamaño con plataforma elevadora'), (F % '157', 'Operarios en un muro interior de gran altura'), (F % '156', 'Operarios con balde de pintura frente a un muro'), (F % '092', 'Operario sobre un muro exterior'), (F % '150', 'Dos operarios pintando un muro de gran altura')],
         faq=[('¿Conviene lavar la fachada antes de pintar?', 'Sí. La pintura se adhiere mejor sobre una superficie limpia. En la propuesta indicamos qué preparación requiere la fachada.'), ('¿Qué incluye la cotización?', 'El alcance del trabajo, materiales o insumos, personal, equipos de seguridad, tiempos estimados y valor.'), ('¿Trabajan solo con cuerdas?', 'Trabajamos con cuerdas o con maquinaria, como plataformas elevadoras, según el acceso que tenga el muro.')],
         cta='Solicite el diagnóstico de su fachada'),
     dict(
-        archivo='limpieza-de-cupulas.html', nombre='Limpieza de cúpulas', corto='cúpulas', foto='pag-cupulas', medidas=(870, 690),
+        archivo='limpieza-de-cupulas.html', nombre='Limpieza de cúpulas', corto='cúpulas', temas=['cupulas'], foto='pag-cupulas', medidas=(870, 690),
         alt='Claraboya de vidrio de un centro comercial vista desde el interior',
         titulo='Limpieza de cúpulas, claraboyas y cubiertas en Bogotá',
         h1='Limpieza de cúpulas, claraboyas y cubiertas',
         lead='Limpiamos cúpulas, claraboyas y cubiertas de difícil acceso, e informamos el estado en que se encuentran.',
         senales=['El interior se ve más oscuro que antes', 'Hay suciedad acumulada en vidrios o tejas', 'Nadie ha revisado la cubierta en mucho tiempo', 'El acceso es difícil o inseguro para el personal propio'],
         incluye=['Limpieza de la superficie', 'Revisión visual del estado', 'Recomendaciones de mantenimiento', 'Acceso con cuerdas, arnés y puntos de anclaje verificados'],
-        fotos=[(F % '096', 'Claraboya piramidal vista desde el interior'), (F % '306', 'Cubierta translúcida con estructura metálica'), (F % '018', 'Claraboya piramidal vista desde arriba'), (F % '200', 'Cubierta metálica durante su lavado'), (F % '293', 'Operario limpiando una cubierta metálica'), (F % '265', 'Cubierta metálica con un sector limpio junto a otro manchado')],
         faq=[('¿También limpian cubiertas metálicas?', 'Sí. Lavamos cubiertas y tejas, además de cúpulas y claraboyas de vidrio.'), ('¿Se requiere visita técnica?', 'En la mayoría de los casos sí, para evaluar accesos y puntos de anclaje. Con fotos podemos dar una primera orientación.'), ('¿El lugar puede seguir funcionando?', 'Demarcamos la zona que queda debajo del trabajo y coordinamos horarios para reducir molestias.')],
         cta='Solicite la evaluación de su cúpula o cubierta'),
     dict(
-        archivo='decoracion-navidena.html', nombre='Decoración navideña y corporativa', corto='navidad', foto='pag-navidad', medidas=(1270, 1060),
+        archivo='decoracion-navidena.html', nombre='Decoración navideña y corporativa', corto='navidad', temas=['arboles', 'fachadas-luz', 'interiores', 'figuras'], foto='pag-navidad', medidas=(1270, 1060),
         alt='Árbol navideño y medallones luminosos suspendidos en el atrio de un centro comercial',
         titulo='Decoración navideña para centros comerciales y empresas en Bogotá',
         h1='Decoración navideña de gran formato',
@@ -51,7 +47,6 @@ SERVICIOS = [
         senales=['Centros comerciales y plazas', 'Edificios corporativos y residenciales', 'Locales y fachadas comerciales', 'Eventos y salones empresariales'],
         senales_titulo='Para quién es',
         incluye=['Diseño y propuesta de la decoración', 'Montaje en altura', 'Mantenimiento durante la temporada', 'Desmontaje al finalizar'],
-        fotos=None,
         clientes='Hacemos montajes navideños para empresas como <strong>La Meca S.A.S.</strong> y <strong>Dream S.A.S.</strong>, y también en contratos propios.',
         faq=[('¿Con cuánta anticipación se debe contratar?', 'Recomendamos contactarnos con varios meses de anticipación para diseñar, producir e instalar en los plazos previstos.'), ('¿Se encargan del desmontaje?', 'Sí. El desmontaje al finalizar la temporada hace parte del servicio.'), ('¿Decoran eventos que no son de Navidad?', 'Sí. También ambientamos eventos corporativos con iluminación y estructuras decorativas.')],
         cta='Planifique la decoración de su próxima temporada'),
@@ -77,16 +72,37 @@ topbar = extraer(r'<header class="site-header".*?(?=<main)', index)
 footer = extraer(r'<footer class="site-footer">.*?</footer>', index)
 flotante = extraer(r'<a\s+class="wa-float".*?</a>', index)
 barra = extraer(r'<nav class="action-bar".*?</nav>', index)
-galeria_navidad = leer('tools/plantillas/galeria-navidad.html')
+GALERIA = {t['id']: t for t in json.loads(leer('tools/galeria.json'))}
+
+
+def mini(f):
+    """Ancho de la versión pequeña (NN-m.webp): 640 px de alto en verticales, 800 px de ancho en horizontales."""
+    return round(f['w'] * 640 / f['h']) if f['w'] <= f['h'] else min(800, f['w'])
+
+
+# Datos de la galería de la portada
+with open('galeria.js', 'w', encoding='utf-8', newline='\r\n') as salida:
+    salida.write('// Generado por tools/build-servicios.py a partir de tools/galeria.json\nwindow.SEA_GALERIA=' + json.dumps(
+        [dict(id=t['id'], resumen=t['resumen'], fotos=[[f['t'], f['w'], f['h'], mini(f)] for f in t['fotos']]) for t in GALERIA.values()],
+        ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+
+def muro_html(t):
+    items = []
+    for i, f in enumerate(t['fotos']):
+        base = f'assets/proyectos/{t["id"]}/{f["n"]:02d}'
+        sizes = '(min-width:921px) 25vw, 50vw' if i else '(min-width:921px) 50vw, 100vw'
+        items.append(f'<li><div class="media-frame"><img src="{base}-m.webp" srcset="{base}-m.webp {mini(f)}w, {base}.webp {f["w"]}w" sizes="{sizes}" data-full="{base}.webp" alt="{escape(f["t"])}" width="{f["w"]}" height="{f["h"]}" loading="lazy" decoding="async" /></div></li>')
+    return '<ul class="muro" data-zoom>\n' + '\n'.join(items) + f'\n</ul>\n<div class="project-more"><button type="button" class="button button-line" data-ver-mas>Ver las {len(items)} fotos</button></div>'
 
 
 def fotos_html(s):
-    if s['fotos'] is None:
-        return f'<section id="navidad" class="block" aria-label="Galería de decoración navideña">\n<div class="wrap"><h2>Proyectos</h2></div>\n{galeria_navidad}</section>'
-    items = '\n'.join(
-        f'<div class="media-frame"><img src="{f}" data-full="{f}" alt="{escape(a)}" loading="lazy" decoding="async" /></div>'.replace(f'src="{f}"', f'src="assets/galeria/thumbs/{f.rsplit("/", 1)[1]}" srcset="assets/galeria/thumbs/{f.rsplit("/", 1)[1]} 400w, {f} 900w" sizes="(min-width:641px) 55vw, 80vw"', 1)
-        for f, a in s['fotos'])
-    return f'<section class="block" aria-label="Fotos del servicio">\n<div class="wrap"><h2>Proyectos</h2>\n<div class="photo-grid" data-zoom>\n{items}\n</div></div>\n</section>'
+    temas = [GALERIA[i] for i in s['temas']]
+    if len(temas) == 1:
+        return f'<section id="proyectos" class="block" aria-labelledby="fotos-titulo">\n<div class="wrap"><h2 id="fotos-titulo">Proyectos</h2></div>\n<div class="galeria galeria-sola">{muro_html(temas[0])}</div>\n</section>'
+    indice = ''.join(f'<a class="filter-chip" href="#{t["id"]}">{t["nombre"]}</a>' for t in temas)
+    partes = '\n'.join(f'<div class="galeria" id="{t["id"]}">\n<div class="wrap galeria-titulo"><h3>{t["nombre"]}</h3><p>{t["resumen"]}</p></div>\n{muro_html(t)}</div>' for t in temas)
+    return f'<section id="navidad" class="block" aria-labelledby="fotos-titulo">\n<div class="wrap"><h2 id="fotos-titulo">Proyectos</h2>\n<nav class="project-filters" aria-label="Temas de fotos">{indice}</nav></div>\n{partes}\n</section>'
 
 
 def clientes_html(s):

@@ -1,0 +1,1066 @@
+[
+ {
+  "id": "fachadas",
+  "nombre": "Fachadas",
+  "resumen": "Lavado y mantenimiento de fachadas, con cuerdas o con plataforma elevadora.",
+  "fotos": [
+   {
+    "n": 1,
+    "t": "Plataforma elevadora sobre una fachada blanca de gran altura",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 2,
+    "t": "Operario descolgándose desde la cornisa sobre la avenida",
+    "w": 1500,
+    "h": 1250
+   },
+   {
+    "n": 3,
+    "t": "Fachada curva de vidrio después del lavado",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 4,
+    "t": "Botas de un operario suspendido sobre la calle",
+    "w": 1500,
+    "h": 1122
+   },
+   {
+    "n": 5,
+    "t": "Dos operarios lavando ventanales colgados de cuerdas",
+    "w": 1500,
+    "h": 1471
+   },
+   {
+    "n": 6,
+    "t": "Operario en canastilla junto a un panel de fachada",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 7,
+    "t": "Edificio esquinero con fachada de vidrio",
+    "w": 1500,
+    "h": 1426
+   },
+   {
+    "n": 8,
+    "t": "Canastilla trabajando bajo el alero de un centro comercial",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 9,
+    "t": "Grúa articulada frente a una fachada comercial",
+    "w": 1500,
+    "h": 1278
+   },
+   {
+    "n": 10,
+    "t": "Equipo en tierra y operario en canastilla frente a un muro alto",
+    "w": 693,
+    "h": 1500
+   },
+   {
+    "n": 11,
+    "t": "Plataforma alcanzando el borde superior de una fachada",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 12,
+    "t": "Canastilla en la entrada de un centro comercial",
+    "w": 1500,
+    "h": 1440
+   },
+   {
+    "n": 13,
+    "t": "Baldes colgados junto al vidrio durante el lavado",
+    "w": 1500,
+    "h": 1122
+   },
+   {
+    "n": 14,
+    "t": "Cuerdas tendidas sobre una fachada de vidrio",
+    "w": 1500,
+    "h": 1122
+   },
+   {
+    "n": 15,
+    "t": "Dos operarios bajando por la fachada de un edificio",
+    "w": 1389,
+    "h": 1500
+   },
+   {
+    "n": 16,
+    "t": "Lavado nocturno de ventanales con cuerdas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 17,
+    "t": "Operario suspendido frente a un ventanal de gran tamaño",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 18,
+    "t": "Fachada metálica dorada vista de noche",
+    "w": 1500,
+    "h": 1278
+   },
+   {
+    "n": 19,
+    "t": "Operario trabajando de noche junto al vidrio",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 20,
+    "t": "Plataforma en la parte más alta de una fachada comercial",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 21,
+    "t": "Vista hacia la calle desde el puesto de trabajo",
+    "w": 1500,
+    "h": 1122
+   }
+  ]
+ },
+ {
+  "id": "pintura",
+  "nombre": "Pintura y muros",
+  "resumen": "Pintura y limpieza de muros altos, patios interiores y vacíos de edificios.",
+  "fotos": [
+   {
+    "n": 1,
+    "t": "Dos operarios pintando un muro alto colgados de cuerdas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 2,
+    "t": "Muro exterior blanco intervenido con plataforma elevadora",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 3,
+    "t": "Dos operarios sobre un muro interior de varios pisos",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 4,
+    "t": "Operario limpiando un muro con extensión",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 5,
+    "t": "Operario trabajando el borde superior de un muro",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 6,
+    "t": "Operario con arnés en el vacío de un edificio",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 7,
+    "t": "Trabajo con cuerdas visto desde abajo",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 8,
+    "t": "Dos operarios pintando una viga de concreto",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 9,
+    "t": "Pintura del antepecho de un parqueadero",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 10,
+    "t": "Operario suspendido en un vacío interior",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 11,
+    "t": "Balde de pintura y operario vistos desde arriba",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 12,
+    "t": "Operario con balde colgado frente a una viga blanca",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 13,
+    "t": "Operario trabajando sobre paneles amarillos",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 14,
+    "t": "Paneles amarillos de un vacío central",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 15,
+    "t": "Operario frente a una celosía metálica",
+    "w": 1500,
+    "h": 1240
+   },
+   {
+    "n": 16,
+    "t": "Dos operarios junto a un muro de ladrillo",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 17,
+    "t": "Operario suspendido en un muro exterior",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 18,
+    "t": "Equipo de dos personas sobre un muro interior",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 19,
+    "t": "Vacío interior de un edificio visto desde arriba",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 20,
+    "t": "Paneles interiores de un centro comercial",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 21,
+    "t": "Operario con balde y rodillo en un patio interior",
+    "w": 1500,
+    "h": 1125
+   }
+  ]
+ },
+ {
+  "id": "cupulas",
+  "nombre": "Cúpulas y cubiertas",
+  "resumen": "Limpieza de cúpulas, claraboyas, marquesinas y cubiertas metálicas.",
+  "fotos": [
+   {
+    "n": 1,
+    "t": "Claraboya piramidal de vidrio vista desde la cubierta",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 2,
+    "t": "Marquesina de vidrio junto a un muro rojo",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 3,
+    "t": "Claraboya durante el trabajo nocturno",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 4,
+    "t": "Dos operarios trabajando de noche sobre una marquesina",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 5,
+    "t": "Claraboya vista desde el interior",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 6,
+    "t": "Marquesina sobre el vacío de un edificio",
+    "w": 1442,
+    "h": 1500
+   },
+   {
+    "n": 7,
+    "t": "Estructura metálica de una cubierta translúcida",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 8,
+    "t": "Cubierta translúcida sobre los ascensores",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 9,
+    "t": "Detalle de un nudo de estructura metálica",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 10,
+    "t": "Cúpula vista desde la terraza",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 11,
+    "t": "Interior de una cúpula con cascada de luces",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 12,
+    "t": "Cúpula translúcida sobre una membrana blanca",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 13,
+    "t": "Cubierta metálica curva durante el lavado",
+    "w": 584,
+    "h": 1040
+   },
+   {
+    "n": 14,
+    "t": "Tejas metálicas limpias vistas desde arriba",
+    "w": 584,
+    "h": 1040
+   },
+   {
+    "n": 15,
+    "t": "Cubierta metálica recién lavada",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 16,
+    "t": "Cubierta curva de gran tamaño",
+    "w": 1040,
+    "h": 584
+   },
+   {
+    "n": 17,
+    "t": "Avance del lavado en una cubierta metálica",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 18,
+    "t": "Operario sobre la cubierta de un centro comercial",
+    "w": 693,
+    "h": 1500
+   },
+   {
+    "n": 19,
+    "t": "Contraste entre el sector lavado y el pendiente",
+    "w": 1247,
+    "h": 1500
+   },
+   {
+    "n": 20,
+    "t": "Paños de vidrio de una marquesina",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 21,
+    "t": "Perfil de aluminio de una marquesina",
+    "w": 1125,
+    "h": 1500
+   }
+  ]
+ },
+ {
+  "id": "arboles",
+  "nombre": "Árboles gigantes",
+  "resumen": "Armado, revestimiento e iluminación de árboles de gran formato.",
+  "fotos": [
+   {
+    "n": 1,
+    "t": "Árbol gigante encendido al anochecer",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 2,
+    "t": "Armado de la base del árbol con grúa",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 3,
+    "t": "Primer anillo de la estructura metálica",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 4,
+    "t": "Operarios uniendo los anillos de la estructura",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 5,
+    "t": "Canastilla en la punta de la estructura",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 6,
+    "t": "Estructura completa antes del revestimiento",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 7,
+    "t": "Árbol con el revestimiento casi terminado",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 8,
+    "t": "Instalación de estrellas con plataforma",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 9,
+    "t": "Revestimiento plateado bajo el sol",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 10,
+    "t": "Letrero luminoso sobre el árbol",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 11,
+    "t": "Árbol reflejado en el piso mojado",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 12,
+    "t": "Estrella encendida sobre el árbol",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 13,
+    "t": "Árbol con espiral de luz y estrellas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 14,
+    "t": "Árbol iluminado frente a un centro comercial",
+    "w": 900,
+    "h": 1500
+   },
+   {
+    "n": 15,
+    "t": "Árbol exterior de noche",
+    "w": 1000,
+    "h": 1500
+   },
+   {
+    "n": 16,
+    "t": "Árbol con techo de guirnaldas de luz",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 17,
+    "t": "Árbol dorado con estrella luminosa",
+    "w": 846,
+    "h": 1500
+   },
+   {
+    "n": 18,
+    "t": "Árbol interior con faroles y cinta de luz",
+    "w": 1178,
+    "h": 1500
+   },
+   {
+    "n": 19,
+    "t": "Árbol de varios pisos en un atrio",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 20,
+    "t": "Decoración de un árbol de atrio por etapas",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 21,
+    "t": "Árbol interior entre cascadas de luz",
+    "w": 846,
+    "h": 1500
+   }
+  ]
+ },
+ {
+  "id": "fachadas-luz",
+  "nombre": "Fachadas iluminadas",
+  "resumen": "Cortinas de luz, contornos y accesos de centros comerciales.",
+  "fotos": [
+   {
+    "n": 1,
+    "t": "Fachada curva con cortina de luces blancas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 2,
+    "t": "Fachada curva iluminada al atardecer",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 3,
+    "t": "Acceso principal con columnas de luz",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 4,
+    "t": "Contorno de luz en una fachada de ventanales",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 5,
+    "t": "Edificio comercial con borde iluminado",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 6,
+    "t": "Entrada con cortinas de luz cálida",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 7,
+    "t": "Fachada de vidrio con cascadas y copos de luz",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 8,
+    "t": "Torre de vidrio con cortinas blancas y doradas",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 9,
+    "t": "Escalinata y acceso iluminados",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 10,
+    "t": "Cortina de luces de varios pisos",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 11,
+    "t": "Fachada con franjas de luz blanca y cálida",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 12,
+    "t": "Contorno y cortinas de luz en esquina",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 13,
+    "t": "Fachada curva iluminada bajo la luna",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 14,
+    "t": "Acceso circular con columnas iluminadas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 15,
+    "t": "Marquesina y columnas con luces",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 16,
+    "t": "Entrada vehicular iluminada al atardecer",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 17,
+    "t": "Edificio esquinero con contorno azul",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 18,
+    "t": "Instalación de cortinas de luz en fachada de vidrio",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 19,
+    "t": "Fachada de vidrio con estrellas luminosas",
+    "w": 1500,
+    "h": 1125
+   },
+   {
+    "n": 20,
+    "t": "Torre circular con franjas de luz dorada",
+    "w": 1071,
+    "h": 1291
+   },
+   {
+    "n": 21,
+    "t": "Local esquinero con guirnaldas en la cubierta",
+    "w": 1500,
+    "h": 753
+   }
+  ]
+ },
+ {
+  "id": "interiores",
+  "nombre": "Centros comerciales",
+  "resumen": "Cascadas de luz, figuras colgantes y escenografía interior.",
+  "fotos": [
+   {
+    "n": 1,
+    "t": "Cascada de luces con esferas luminosas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 2,
+    "t": "Aros luminosos suspendidos en un atrio",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 3,
+    "t": "Estrellas suspendidas entre cortinas de luz",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 4,
+    "t": "Estrellas y luces sobre un vacío central",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 5,
+    "t": "Detalle de estrellas y cortinas de luz",
+    "w": 846,
+    "h": 1500
+   },
+   {
+    "n": 6,
+    "t": "Venado luminoso entre escaleras eléctricas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 7,
+    "t": "Cascadas de luz sobre una plazoleta",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 8,
+    "t": "Venado de luz con manto rojo",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 9,
+    "t": "Columnas y techo de luces en una plazoleta de comidas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 10,
+    "t": "Aros y esferas bajo una claraboya",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 11,
+    "t": "Esferas colgantes bajo una cubierta de vidrio",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 12,
+    "t": "Escenografía de Papá Noel con casas de madera",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 13,
+    "t": "Copos y bombillos con cortinas rojas",
+    "w": 477,
+    "h": 1032
+   },
+   {
+    "n": 14,
+    "t": "Cortinas de luz violeta en un pasillo",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 15,
+    "t": "Pasillo central decorado visto desde arriba",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 16,
+    "t": "Cilindros de luz colgantes",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 17,
+    "t": "Cascadas de luz sobre una rampa",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 18,
+    "t": "Columna envuelta en luces",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 19,
+    "t": "Oso gigante con árboles nevados",
+    "w": 934,
+    "h": 1500
+   },
+   {
+    "n": 20,
+    "t": "Escenografía con oso, bastón y muñecos de nieve",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 21,
+    "t": "Árbol y palmeras de luz en un atrio",
+    "w": 1125,
+    "h": 1500
+   }
+  ]
+ },
+ {
+  "id": "figuras",
+  "nombre": "Figuras y estructuras",
+  "resumen": "Figuras y estructuras luminosas, del taller al sitio de montaje.",
+  "fotos": [
+   {
+    "n": 1,
+    "t": "Bastón, esfera y regalo luminosos",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 2,
+    "t": "Las mismas figuras antes de encenderlas",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 3,
+    "t": "Árbol de espirales luminosas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 4,
+    "t": "Palmera de luces blancas",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 5,
+    "t": "Ángel luminoso de gran formato",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 6,
+    "t": "Esfera dorada con adornos colgantes",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 7,
+    "t": "Esfera en luz blanca y roja",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 8,
+    "t": "Estrella dorada con borde azul",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 9,
+    "t": "Estrella con luces blancas",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 10,
+    "t": "Regalo gigante verde y dorado",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 11,
+    "t": "Pieza de bastón gigante en el taller",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 12,
+    "t": "Figuras encendidas para prueba en el taller",
+    "w": 1500,
+    "h": 1233
+   },
+   {
+    "n": 13,
+    "t": "Sombrero gigante con luces rojas",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 14,
+    "t": "Carpa en tres colores durante la fabricación",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 15,
+    "t": "Carpa luminosa con bandera",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 16,
+    "t": "Faroles rojos sobre una calle",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 17,
+    "t": "Gorro de Papá Noel luminoso",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 18,
+    "t": "Figura en rojo, verde y dorado",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 19,
+    "t": "Venados de luz en un jardín",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 20,
+    "t": "Alas luminosas para fotos",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 21,
+    "t": "Letras gigantes de luz",
+    "w": 1122,
+    "h": 1500
+   }
+  ]
+ },
+ {
+  "id": "iluminacion-solar",
+  "nombre": "Iluminación y solar",
+  "resumen": "Iluminación de eventos, tableros e instalación de paneles solares.",
+  "fotos": [
+   {
+    "n": 1,
+    "t": "Lámparas de luces sobre un salón de eventos",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 2,
+    "t": "Salón de eventos con lámparas colgantes",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 3,
+    "t": "Lámparas de luces con esferas de papel",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 4,
+    "t": "Mesa principal bajo luces colgantes",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 5,
+    "t": "Columnas y vigas con luces en una casa colonial",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 6,
+    "t": "Luces de escenario",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 7,
+    "t": "Tablero de control de iluminación",
+    "w": 1122,
+    "h": 1500
+   },
+   {
+    "n": 8,
+    "t": "Fila de paneles solares sobre cubierta",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 9,
+    "t": "Montaje de paneles en una cubierta metálica",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 10,
+    "t": "Conexión entre filas de paneles",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 11,
+    "t": "Campo de paneles solares terminado",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 12,
+    "t": "Paneles solares instalados",
+    "w": 1500,
+    "h": 833
+   },
+   {
+    "n": 13,
+    "t": "Paneles junto al borde de la cubierta",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 14,
+    "t": "Paneles fijados sobre rieles",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 15,
+    "t": "Medición eléctrica de un panel",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 16,
+    "t": "Prueba de conexión de un panel",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 17,
+    "t": "Rieles listos para recibir paneles",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 18,
+    "t": "Fijación y sellado de la instalación",
+    "w": 833,
+    "h": 1500
+   },
+   {
+    "n": 19,
+    "t": "Luces y faroles en un restaurante campestre",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 20,
+    "t": "Pérgola iluminada de noche",
+    "w": 1125,
+    "h": 1500
+   },
+   {
+    "n": 21,
+    "t": "Cielo de luces en un restaurante",
+    "w": 1125,
+    "h": 1500
+   }
+  ]
+ }
+]

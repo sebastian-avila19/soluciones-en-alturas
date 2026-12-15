@@ -107,236 +107,162 @@ document.addEventListener("keydown", (evento) => {
 });
 
 /* ---------- Galería de proyectos ---------- */
-// Reemplazar cada "src" por fotos reales (WebP) y ajustar título/alt cuando estén disponibles.
-const photo = (src, alt, title, text) => ({ src, alt, title, text });
-const FACHADAS = "assets/galeria/fachadas-pintura/";
-const ELECTRICOS = "assets/galeria/electricos/"; // solo fotos de iluminación decorativa
-
-const NAVIDAD = "assets/navidad/";
-
-const projectCategories = {
-  fachadas: {
-    summary: "Lavado y mantenimiento de fachadas, vidrios y estructuras exteriores.",
-    items: [
-      photo(FACHADAS + "fachada-243.webp", "Dos operarios suspendidos de cuerdas frente a los ventanales de un edificio", "Limpieza de ventanales", "Fachada de edificio comercial."),
-      photo("assets/sitio/portada.webp", "Seis operarios suspendidos de cuerdas sobre una gran superficie blanca", "Gran superficie curva", "Equipo de seis personas en cuerdas."),
-      photo(FACHADAS + "fachada-209.webp", "Fachada curva de vidrio que refleja el cielo", "Fachada de vidrio", "Edificio con fachada curva."),
-      photo(FACHADAS + "fachada-222.webp", "Botas y cuerdas de un operario suspendido sobre la calle junto a un ventanal", "Lavado de ventanales", "Operario suspendido sobre la calle."),
-      photo(FACHADAS + "fachada-004.webp", "Operario con casco blanco visto desde arriba mientras baja hacia la avenida", "Descenso por cuerdas", "Fachada sobre avenida."),
-      photo("assets/sitio/equipo.webp", "Arnés, guantes y cuerdas de un operario suspendido sobre una calle", "Trabajo suspendido", "Acceso a fachada sin andamios."),
-      photo(FACHADAS + "fachada-241.webp", "Operario junto a un aviso vertical en la fachada de un edificio", "Acceso vertical", "Fachada de edificio comercial."),
-    ],
-  },
-  pintura: {
-    summary: "Pintura y renovación de muros y fachadas.",
-    items: [
-      photo(FACHADAS + "fachada-157.webp", "Dos operarios trabajando en un muro interior de gran altura", "Muro interior", "Trabajo en horario nocturno."),
-      photo(FACHADAS + "fachada-155.webp", "Dos operarios suspendidos pintando un muro alto", "Pintura de muro alto", "Aplicación desde cuerdas."),
-      photo(FACHADAS + "fachada-168.webp", "Muro blanco de gran tamaño con un operario en plataforma elevadora", "Muro exterior", "Trabajo con plataforma elevadora."),
-      photo(FACHADAS + "fachada-092.webp", "Operario suspendido sobre un muro exterior", "Fachada exterior", "Intervención puntual sobre muro."),
-      photo(FACHADAS + "fachada-156.webp", "Operarios con balde de pintura suspendidos frente a un muro", "Renovación de muro", "Equipo y materiales en altura."),
-    ],
-  },
-  cupulas: {
-    summary: "Cúpulas, claraboyas, cubiertas y estructuras altas.",
-    items: [
-      photo(ELECTRICOS + "electrico-175.webp", "Cubierta de vidrio y estructura metálica vistas desde lo alto", "Cubierta de vidrio", "Estructura de centro comercial."),
-      photo(FACHADAS + "fachada-306.webp", "Cubierta translúcida con estructura metálica vista desde abajo", "Cubierta translúcida", "Estructura metálica de gran altura."),
-      photo(FACHADAS + "fachada-096.webp", "Claraboya piramidal de vidrio vista desde el interior", "Claraboya", "Vista desde el interior."),
-      photo(FACHADAS + "fachada-265.webp", "Cubierta metálica con un sector limpio junto a otro manchado", "Antes y después", "Sector limpio y sector pendiente."),
-      photo(FACHADAS + "fachada-018.webp", "Claraboya piramidal de vidrio vista desde arriba", "Claraboya desde arriba", "Acceso por cubierta."),
-      photo(FACHADAS + "fachada-200.webp", "Cubierta metálica durante su lavado con cepillo y manguera", "Lavado de cubierta", "Limpieza con cepillo y agua."),
-      photo(FACHADAS + "fachada-293.webp", "Operario limpiando una cubierta metálica con cepillo", "Limpieza de cubierta", "Limpieza manual de superficies."),
-      photo(FACHADAS + "fachada-204.webp", "Operario en la estructura metálica de un techo alto", "Estructura de techo", "Trabajo en cerchas metálicas."),
-    ],
-  },
-  decoracion: {
-    summary: "Árboles, iluminación y escenografía para centros comerciales, empresas y eventos.",
-    items: [
-      photo(NAVIDAD + "atrio-medallones.webp", "Árbol navideño y medallones luminosos suspendidos en el atrio de un centro comercial", "Atrio con medallones", "Figuras luminosas suspendidas."),
-      photo(NAVIDAD + "fachada-esquina-luces.webp", "Edificio esquinero con cortinas de luces doradas y borde azul", "Fachada esquinera", "Cortinas de luz y contorno."),
-      photo(NAVIDAD + "claraboya-corona.webp", "Claraboya de un centro comercial con corona navideña y cascadas de luces", "Claraboya decorada", "Corona y cascadas de luz."),
-      photo(NAVIDAD + "arbol-atrio.webp", "Árbol navideño de gran formato con esferas rojas y doradas en un centro comercial", "Árbol de atrio", "Esferas rojas y doradas."),
-      photo(NAVIDAD + "columnas-simetria.webp", "Columnas altas envueltas en luces en una plazoleta de comidas", "Columnas iluminadas", "Plazoleta de comidas."),
-      photo(NAVIDAD + "atrio-balcon.webp", "Medallones y estrellas luminosas suspendidos vistos desde el balcón", "Decoración suspendida", "Vista desde el segundo nivel."),
-      photo(NAVIDAD + "columnas-luz.webp", "Columnas de gran altura cubiertas de luces blancas", "Luces en columnas", "Iluminación interior en altura."),
-      photo(NAVIDAD + "arbol-iluminado-noche.webp", "Árbol navideño gigante iluminado al anochecer", "Árbol gigante", "Montaje exterior iluminado."),
-      photo(NAVIDAD + "edificio-cortinas.webp", "Edificio comercial con cortinas de luces verticales", "Cortinas de luz", "Iluminación de fachada."),
-      photo(NAVIDAD + "oso-baston.webp", "Escenografía con oso gigante, bastón de caramelo y muñecos de nieve", "Escenografía interior", "Punto de fotos para visitantes."),
-      photo(NAVIDAD + "fachada-curva.webp", "Fachada curva con cortina de luces", "Fachada iluminada", "Luces en bordes y ventanas."),
-      photo(NAVIDAD + "arbol-rojo-interior.webp", "Árbol navideño con flores rojas en un centro comercial", "Árbol interior", "Decoración de atrio."),
-      photo(NAVIDAD + "figuras-luminosas.webp", "Bastón de caramelo y regalo gigantes hechos con luces", "Figuras luminosas", "Motivos de gran formato."),
-      photo(NAVIDAD + "centro-comercial-noche.webp", "Centro comercial iluminado de noche", "Centro comercial", "Iluminación de accesos."),
-      photo(NAVIDAD + "atrio-arco.webp", "Atrio con arco decorativo y árboles nevados", "Atrio decorado", "Arco y árboles nevados."),
-      photo(ELECTRICOS + "electrico-008.webp", "Salón con esferas y cortinas de luces", "Evento corporativo", "Ambientación de salón."),
-    ],
-  },
+// Las fotos y sus textos salen de tools/galeria.json; tools/build-servicios.py genera galeria.js.
+const prepararFotos = (raiz) => {
+  raiz.querySelectorAll(".media-frame > img").forEach((foto) => {
+    if (foto.closest("a, button")) return;
+    const boton = document.createElement("button");
+    boton.type = "button";
+    boton.className = "foto-boton";
+    boton.setAttribute("aria-label", `Ampliar: ${foto.alt}`);
+    boton.setAttribute("aria-haspopup", "dialog");
+    foto.before(boton);
+    boton.append(foto);
+  });
 };
 
-const INITIAL_VISIBLE = 6;
-
+const galeria = window.SEA_GALERIA || [];
 const projectButtons = Array.from(document.querySelectorAll("[data-project-filter]"));
 const projectGrid = document.querySelector("[data-project-grid]");
 const projectSummary = document.querySelector("[data-project-summary]");
-const lightbox = document.querySelector("[data-lightbox]");
-const lightboxImage = document.querySelector("[data-lightbox-image]");
-const lightboxCaption = document.querySelector("[data-lightbox-caption]");
-const lightboxClose = document.querySelector("[data-lightbox-close]");
-let activeProjectList = [];
-let activeProjectIndex = 0;
-let lightboxTrigger = null;
-let currentCategory = "fachadas";
 
-const projectMore = document.querySelector("[data-project-more]");
-let visibleCount = INITIAL_VISIBLE;
+const renderProjects = (id) => {
+  const tema = galeria.find((t) => t.id === id);
+  if (!tema || !projectGrid) return;
 
-const renderProjects = (categoryKey, keepCount) => {
-  const category = projectCategories[categoryKey];
-  if (!category || !projectGrid || !projectSummary) return;
-
-  if (!keepCount) visibleCount = INITIAL_VISIBLE;
-  currentCategory = categoryKey;
-  activeProjectList = category.items.slice(0, visibleCount);
-  activeProjectIndex = 0;
-  projectSummary.textContent = category.summary;
-  projectGrid.replaceChildren();
-
-  projectButtons.forEach((button) => {
-    const isActive = button.dataset.projectFilter === categoryKey;
-    button.classList.toggle("is-active", isActive);
-    button.setAttribute("aria-selected", String(isActive));
-    button.tabIndex = isActive ? 0 : -1;
-    if (isActive) projectGrid.setAttribute("aria-labelledby", button.id);
+  projectButtons.forEach((boton) => {
+    const activo = boton.dataset.projectFilter === id;
+    boton.classList.toggle("is-active", activo);
+    boton.setAttribute("aria-selected", String(activo));
+    boton.tabIndex = activo ? 0 : -1;
+    if (activo) projectGrid.setAttribute("aria-labelledby", boton.id);
   });
+  if (projectSummary) projectSummary.textContent = tema.resumen;
 
-  activeProjectList.forEach((item, index) => {
-    const card = document.createElement("article");
-    card.className = "project-card";
-
-    const trigger = document.createElement("button");
-    trigger.type = "button";
-    trigger.setAttribute("aria-label", `Ampliar imagen: ${item.title}`);
-
-     const frame = document.createElement("div");
-    frame.className = "media-frame";
+  const lista = document.createElement("ul");
+  lista.className = "muro";
+  tema.fotos.forEach(([texto, ancho, alto, anchoMini], i) => {
+    const base = `assets/proyectos/${id}/${String(i + 1).padStart(2, "0")}`;
+    const item = document.createElement("li");
+    const marco = document.createElement("div");
+    marco.className = "media-frame";
     const img = document.createElement("img");
-    const thumb = "assets/galeria/thumbs/" + item.src.split("/").pop();
-    img.src = thumb;
-    if (!lowPower) img.srcset = `${thumb} 400w, ${item.src} 900w`; // en gama baja basta la miniatura
-    img.sizes = "(min-width:921px) 55vw, 80vw";
-    img.alt = item.alt;
     img.loading = "lazy";
     img.decoding = "async";
-    img.width = 400;
-    img.height = 300;
-    frame.appendChild(img);
-
-    const content = document.createElement("div");
-    content.className = "project-card-content";
-    const title = document.createElement("h3");
-    title.textContent = item.title;
-    const text = document.createElement("p");
-    text.textContent = item.text;
-    content.append(title, text);
-
-    trigger.append(frame, content);
-    trigger.addEventListener("click", () => openLightbox(index, trigger));
-    card.appendChild(trigger);
-    projectGrid.appendChild(card);
-  });
-
-if (projectMore) {
-  const hayMasFotos = category.items.length > visibleCount;
-  const seAmplioGaleria = visibleCount > INITIAL_VISIBLE;
-
-  projectMore.hidden = !hayMasFotos;
-  projectMore.setAttribute("aria-expanded", String(seAmplioGaleria));
-  projectMore.setAttribute("aria-controls", "project-panel");
-}
-};
-
-projectMore?.addEventListener("click", () => {
-  visibleCount = Math.min(projectCategories[currentCategory].items.length, visibleCount + 6);
-  renderProjects(currentCategory, true);
-});
-
-projectButtons.forEach((button, i) => {
-  button.id = `tab-${button.dataset.projectFilter}`;
-  button.setAttribute("aria-controls", "project-panel");
-  button.addEventListener("click", () => renderProjects(button.dataset.projectFilter));
-  button.addEventListener("keydown", (event) => {
-    const keys = { ArrowRight: 1, ArrowLeft: -1 };
-    let next = null;
-    if (event.key in keys) next = (i + keys[event.key] + projectButtons.length) % projectButtons.length;
-    if (event.key === "Home") next = 0;
-    if (event.key === "End") next = projectButtons.length - 1;
-    if (next === null) return;
-    event.preventDefault();
-    renderProjects(projectButtons[next].dataset.projectFilter);
-    projectButtons[next].focus();
-  });
-});
-if (projectGrid) projectGrid.id = "project-panel";
-
-const showLightboxItem = (index) => {
-  const item = activeProjectList[index];
-  if (!item || !lightboxImage) return;
-  activeProjectIndex = index;
-  lightboxImage.src = item.src;
-  lightboxImage.alt = item.alt;
-  if (lightboxCaption) lightboxCaption.textContent = item.title;
-};
-
-const openLightbox = (index, trigger) => {
-  if (!lightbox) return;
-  lightboxTrigger = trigger || document.activeElement;
-  showLightboxItem(index);
-  lightbox.setAttribute("aria-hidden", "false");
-  document.body.classList.add("lightbox-open");
-  lightboxClose?.focus();
-};
-
-const closeLightbox = () => {
-  if (!lightbox) return;
-  lightbox.setAttribute("aria-hidden", "true");
-  document.body.classList.remove("lightbox-open");
-  if (lightboxTrigger instanceof HTMLElement) lightboxTrigger.focus();
-  lightboxTrigger = null;
-};
-
-const moveLightbox = (direction) => {
-  if (!activeProjectList.length) return;
-  showLightboxItem((activeProjectIndex + direction + activeProjectList.length) % activeProjectList.length);
-};
-
-lightboxClose?.addEventListener("click", closeLightbox);
-document.querySelector("[data-lightbox-prev]")?.addEventListener("click", () => moveLightbox(-1));
-document.querySelector("[data-lightbox-next]")?.addEventListener("click", () => moveLightbox(1));
-
-lightbox?.addEventListener("click", (event) => {
-  if (event.target === lightbox) closeLightbox();
-});
-
-document.addEventListener("keydown", (event) => {
-  if (lightbox?.getAttribute("aria-hidden") !== "false") return;
-  if (event.key === "Escape") closeLightbox();
-  if (event.key === "ArrowLeft") moveLightbox(-1);
-  if (event.key === "ArrowRight") moveLightbox(1);
-  if (event.key === "Tab") {
-    const focusable = Array.from(lightbox.querySelectorAll("button"));
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
+    img.alt = texto;
+    img.width = ancho;
+    img.height = alto;
+    img.dataset.full = `${base}.webp`;
+    if (!lowPower) {
+      img.sizes = i ? "(min-width:921px) 25vw, 50vw" : "(min-width:921px) 50vw, 100vw";
+      img.srcset = `${base}-m.webp ${anchoMini}w, ${base}.webp ${ancho}w`;
     }
+    img.src = `${base}-m.webp`;
+    marco.append(img);
+    item.append(marco);
+    lista.append(item);
+  });
+  projectGrid.replaceChildren(lista);
+  prepararFotos(lista);
+  const mas = projectGrid.parentElement.querySelector("[data-ver-mas]");
+  if (mas) {
+    mas.hidden = false;
+    mas.textContent = `Ver las ${tema.fotos.length} fotos`;
   }
+};
+
+if (projectGrid) projectGrid.id = "project-panel";
+projectButtons.forEach((boton, i) => {
+  boton.id = `tab-${boton.dataset.projectFilter}`;
+  boton.setAttribute("aria-controls", "project-panel");
+  boton.addEventListener("click", () => {
+    renderProjects(boton.dataset.projectFilter);
+    const fila = boton.parentElement;
+    fila.scrollTo({ left: boton.offsetLeft - fila.offsetLeft - 20, behavior: "smooth" });
+  });
+  boton.addEventListener("keydown", (evento) => {
+    const n = projectButtons.length;
+    const destino = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[evento.key];
+    if (destino === undefined) return;
+    evento.preventDefault();
+    projectButtons[destino].click();
+    projectButtons[destino].focus();
+  });
 });
 
 renderProjects("fachadas");
+
+document.querySelectorAll("[data-ver-mas]").forEach((boton) => {
+  boton.addEventListener("click", () => {
+    const muro = boton.closest(".galeria").querySelector(".muro");
+    muro.classList.add("is-open");
+    boton.hidden = true;
+    muro.children[9]?.querySelector("button")?.focus({ preventScroll: true });
+    document.dispatchEvent(new Event("sea:alto")); // movimiento.js vuelve a medir la página
+  });
+});
+
+/* Visor: una sola ventana para todas las fotos del sitio, con anterior y siguiente. */
+{
+  document.querySelectorAll("[data-zoom]").forEach(prepararFotos);
+  const visor = document.createElement("dialog");
+  if (typeof visor.showModal === "function") {
+    visor.className = "visor";
+    visor.setAttribute("aria-label", "Foto ampliada");
+    visor.innerHTML =
+      '<button type="button" class="visor-cerrar" aria-label="Cerrar">×</button>' +
+      '<button type="button" class="visor-paso" data-paso="-1" aria-label="Foto anterior">‹</button>' +
+      '<figure><img alt="" /><figcaption aria-live="polite"><span></span><b></b></figcaption></figure>' +
+      '<button type="button" class="visor-paso" data-paso="1" aria-label="Foto siguiente">›</button>';
+    document.body.append(visor);
+    const imagen = visor.querySelector("img");
+    let fotos = [];
+    let actual = 0;
+    let origen = null;
+
+    const mostrar = (n) => {
+      actual = (n + fotos.length) % fotos.length;
+      const foto = fotos[actual];
+      imagen.src = foto.dataset.full || foto.getAttribute("src");
+      imagen.alt = foto.alt;
+      visor.querySelector("span").textContent = foto.alt;
+      visor.querySelector("b").textContent = `${actual + 1} / ${fotos.length}`;
+    };
+
+    document.addEventListener("click", (evento) => {
+      const boton = evento.target.closest?.(".foto-boton");
+      if (!boton) return;
+      origen = boton;
+      fotos = Array.from(boton.closest("[data-zoom]").querySelectorAll(".foto-boton img"));
+      mostrar(fotos.indexOf(boton.querySelector("img")));
+      visor.querySelectorAll(".visor-paso").forEach((p) => (p.hidden = fotos.length < 2));
+      visor.showModal();
+      document.documentElement.classList.add("visor-abierto");
+    });
+    visor.addEventListener("click", (evento) => {
+      const paso = evento.target.closest("[data-paso]");
+      if (paso) mostrar(actual + Number(paso.dataset.paso));
+      else if (evento.target !== imagen) visor.close();
+    });
+    visor.addEventListener("keydown", (evento) => {
+      if (evento.key === "ArrowLeft") mostrar(actual - 1);
+      if (evento.key === "ArrowRight") mostrar(actual + 1);
+    });
+    let inicioX = null;
+    visor.addEventListener("touchstart", (e) => { inicioX = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    visor.addEventListener("touchend", (e) => {
+      if (inicioX === null) return;
+      const d = e.changedTouches[0].clientX - inicioX;
+      if (Math.abs(d) > 45) mostrar(actual + (d < 0 ? 1 : -1));
+      inicioX = null;
+    });
+    visor.addEventListener("close", () => {
+      document.documentElement.classList.remove("visor-abierto");
+      imagen.removeAttribute("src");
+      origen?.focus({ preventScroll: true });
+    });
+  }
+}
 
 /* ---------- Preguntas frecuentes ---------- */
 const faqItems = Array.from(document.querySelectorAll("[data-faq-list] details"));
@@ -580,131 +506,6 @@ if ("IntersectionObserver" in window && navLinks.length) {
     if (option) select.value = option.value;
   }
 }
-/* Navidad: ampliar fotos sin alterar la galería de proyectos */
-;(() => {
-  function iniciarGaleriaNavidad() {
-    const fotos = document.querySelectorAll(
-      "#navidad .holiday-gallery .media-frame img, [data-zoom] .media-frame img"
-    );
-
-    if (!fotos.length || document.getElementById("sea-holiday-dialog")) {
-      return;
-    }
-
-    const ventana = document.createElement("dialog");
-
-    if (typeof ventana.showModal !== "function") {
-      return;
-    }
-
-    ventana.id = "sea-holiday-dialog";
-    ventana.setAttribute("aria-label", "Imagen navideña ampliada");
-
-    const cerrar = document.createElement("button");
-    cerrar.type = "button";
-    cerrar.className = "sea-holiday-close";
-    cerrar.textContent = "×";
-    cerrar.setAttribute("aria-label", "Cerrar imagen");
-
-    const imagenGrande = document.createElement("img");
-    imagenGrande.className = "sea-holiday-large";
-    imagenGrande.decoding = "async";
-
-    ventana.append(cerrar, imagenGrande);
-    document.body.append(ventana);
-
-    let botonOrigen = null;
-    let overflowHtmlAnterior = "";
-    let overflowBodyAnterior = "";
-
-    fotos.forEach((foto) => {
-      if (foto.closest("button, a")) {
-        return;
-      }
-
-      const boton = document.createElement("button");
-      boton.type = "button";
-      boton.className = "sea-holiday-trigger";
-      boton.setAttribute(
-        "aria-label",
-        `Ampliar imagen: ${foto.alt || "Decoración navideña"}`
-      );
-      boton.setAttribute("aria-haspopup", "dialog");
-      boton.setAttribute("aria-controls", ventana.id);
-
-      foto.before(boton);
-      boton.append(foto);
-
-      boton.addEventListener("click", () => {
-        if (ventana.open) {
-          return;
-        }
-
-        const original = foto.dataset.full;
-
-        imagenGrande.srcset = original
-          ? ""
-          : (foto.getAttribute("srcset") || "");
-
-        imagenGrande.sizes = "90vw";
-        imagenGrande.src =
-          original || foto.getAttribute("src") || foto.currentSrc;
-        imagenGrande.alt = foto.alt || "Decoración navideña";
-
-        botonOrigen = boton;
-        overflowHtmlAnterior = document.documentElement.style.overflow;
-        overflowBodyAnterior = document.body.style.overflow;
-
-        ventana.showModal();
-
-        document.documentElement.style.overflow = "hidden";
-        document.body.style.overflow = "hidden";
-
-        cerrar.focus();
-      });
-    });
-
-    cerrar.addEventListener("click", () => {
-      ventana.close();
-    });
-
-    ventana.addEventListener("click", (evento) => {
-      if (evento.target !== ventana) {
-        return;
-      }
-
-      const limites = ventana.getBoundingClientRect();
-
-      if (
-        evento.clientX < limites.left ||
-        evento.clientX > limites.right ||
-        evento.clientY < limites.top ||
-        evento.clientY > limites.bottom
-      ) {
-        ventana.close();
-      }
-    });
-
-    ventana.addEventListener("close", () => {
-      document.documentElement.style.overflow = overflowHtmlAnterior;
-      document.body.style.overflow = overflowBodyAnterior;
-
-      if (botonOrigen) {
-        botonOrigen.focus({ preventScroll: true });
-      }
-
-      botonOrigen = null;
-    });
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", iniciarGaleriaNavidad, {
-      once: true
-    });
-  } else {
-    iniciarGaleriaNavidad();
-  }
-})();
 
 // Mensaje de temporada: de septiembre a noviembre, la Navidad del año; después, la siguiente.
 {
