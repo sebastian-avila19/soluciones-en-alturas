@@ -27,7 +27,7 @@ Después abre <http://localhost:4173>.
 
 **Probar en local:** `python -m http.server 4173` y abrir http://127.0.0.1:4173/
 
-**Datos pendientes del titular:** razón social y NIT en `privacidad.html` (con revisión legal) · URL de Formspree en `data-endpoint` del formulario (opcional; vacío = WhatsApp o correo del cliente) · ID de GA4 (`GA4_ID` en `script.js`, opcional).
+**Datos pendientes del titular:** razón social exacta en `tools/plantillas/legal-*.html` (con revisión legal) · URL de Formspree en `data-endpoint` del formulario (opcional; vacío = WhatsApp o correo del cliente) · ID de GA4 (`GA4_ID` en `script.js`, opcional).
 
 **Secciones por activar:** casos de estudio, cifras, testimonios y documentos PDF se retiraron del HTML público porque solo tenían textos de relleno. La plantilla está en el commit `b154d7c`; recuperarla cuando haya datos reales.
 
@@ -39,4 +39,4 @@ Después abre <http://localhost:4173>.
 - Movimiento: `movimiento.js` con GSAP 3.15.1, ScrollTrigger y SplitText, alojados en `assets/vendor/` (licencia: https://gsap.com/standard-license; conservar los encabezados). `script.js` los carga solo si la página tiene la clase `gs`, que no se pone con poca memoria, ahorro de datos, movimiento reducido o pantallas muy bajas. Sin GSAP la página queda completa y quieta.
 - Portada: `assets/sitio/calle.webp` (avenida vacía), `v-*.webp` (carros recortados) y `cornisa.webp` (operario y muro). `calle` y `cornisa` deben conservar el mismo encuadre. El pintor de "Cómo trabajamos" es `pintor.webp`.
 - Privacidad: no se publican rostros de operarios ni de visitantes. Revisar cada foto nueva antes de subirla.
-- Legal: los textos están en `tools/plantillas/legal-*.html` y `tools/build-servicios.py` genera `privacidad`, `terminos`, `cookies` y `devoluciones`. Al cambiarlos, actualizar la fecha y `LEGAL_VERSION` en `script.js`. Cada solicitud lleva la fecha y la hora en que se marcó cada casilla: hay que conservar esos mensajes. Falta la razón social y el NIT.
+- Legal: los textos están en `tools/plantillas/legal-*.html` y `tools/build-servicios.py` genera `privacidad`, `terminos`, `cookies` y `devoluciones`. Al cambiarlos, actualizar la fecha y `LEGAL_VERSION` en `script.js`. Cada solicitud lleva la fecha y la hora en que se marcó cada casilla: hay que conservar esos mensajes. Falta la razón social exacta.
