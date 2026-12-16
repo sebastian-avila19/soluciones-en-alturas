@@ -409,3 +409,5 @@ h3{font-size:clamp(1.8rem,2.6vw,2.6rem)}
 /* Equipos sencillos o movimiento reducido: todo quieto y completo */
 .is-lite *{transition:none!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Nombres largos de sección: dos líneas en celular en vez de cortarse */
+@media(max-width:920px){.project-filters{align-items:flex-end}.filter-chip{white-space:normal;width:max-content;max-width:min(15.5rem,72vw);padding-block:10px 12px;text-align:left;line-height:1.2}}

@@ -157,8 +157,8 @@
  {
   "id": "electrico",
   "grupo": "Servicios",
-  "nombre": "Mantenimiento eléctrico",
-  "resumen": "Paneles solares, tableros e instalación de iluminación.",
+  "nombre": "Mantenimiento eléctrico e instalación de sistemas fotovoltaicos",
+  "resumen": "Instalación de paneles solares, tableros eléctricos e iluminación.",
   "fotos": [
    {
     "f": "elec134",
