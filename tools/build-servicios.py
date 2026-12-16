@@ -78,8 +78,12 @@ GALERIA = {t['id']: t for t in json.loads(leer('tools/galeria.json'))}
 # Datos de la galería de la portada
 with open('galeria.js', 'w', encoding='utf-8', newline='\r\n') as salida:
     salida.write('// Generado por tools/build-servicios.py a partir de tools/galeria.json\nwindow.SEA_GALERIA=' + json.dumps(
-        [dict(id=t['id'], resumen=t['resumen'], fotos=[[f['f'], f['t'], f['w'], f['h'], f['m']] for f in t['fotos']]) for t in GALERIA.values() if t['grupo']],
+        [dict(id=t['id'], resumen=t['resumen'], nota=t.get('nota', ''), fotos=[[f['f'], f['t'], f['w'], f['h'], f['m']] for f in t['fotos']]) for t in GALERIA.values() if t['grupo']],
         ensure_ascii=False, separators=(',', ':')) + ';\n')
+
+
+def nota_html(t):
+    return f'<p class="obra-nota">{t["nota"]}</p>' if t.get('nota') else ''
 
 
 def muro_html(t):
@@ -97,7 +101,7 @@ def fotos_html(s):
     if len(temas) == 1:
         return f'<section id="proyectos" class="block" aria-labelledby="fotos-titulo">\n<div class="wrap"><h2 id="fotos-titulo">Proyectos</h2></div>\n<div class="galeria galeria-sola">{muro_html(temas[0])}</div>\n</section>'
     indice = ''.join(f'<a class="filter-chip" href="#{t["id"]}">{t["nombre"]}</a>' for t in temas)
-    partes = '\n'.join(f'<div class="galeria" id="{t["id"]}">\n<div class="wrap galeria-titulo"><h3>{t["nombre"]}</h3><p>{t["resumen"]}</p></div>\n{muro_html(t)}</div>' for t in temas)
+    partes = '\n'.join(f'<div class="galeria" id="{t["id"]}">\n<div class="wrap galeria-titulo"><h3>{t["nombre"]}</h3><p>{t["resumen"]}</p>{nota_html(t)}</div>\n{muro_html(t)}</div>' for t in temas)
     return f'<section id="navidad" class="block" aria-labelledby="fotos-titulo">\n<div class="wrap"><h2 id="fotos-titulo">Proyectos</h2>\n<nav class="project-filters" aria-label="Temas de fotos">{indice}</nav></div>\n{partes}\n</section>'
 
 

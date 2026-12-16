@@ -138,6 +138,11 @@ const renderProjects = (id) => {
     if (activo) projectGrid.setAttribute("aria-labelledby", boton.id);
   });
   if (projectSummary) projectSummary.textContent = tema.resumen;
+  const nota = document.querySelector("[data-project-note]");
+  if (nota) {
+    nota.textContent = tema.nota;
+    nota.hidden = !tema.nota;
+  }
 
   const lista = document.createElement("ul");
   lista.className = "muro";

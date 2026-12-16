@@ -469,6 +469,7 @@
   "grupo": "Navidad",
   "nombre": "Multiplaza",
   "resumen": "El árbol gigante, de la estructura al encendido, y la decoración interior.",
+  "nota": "Servicio de mano de obra prestado a La Meca S.A.S.",
   "fotos": [
    {
     "f": "mplz133",
@@ -624,6 +625,7 @@
   "grupo": "Navidad",
   "nombre": "Buenavista Barranquilla",
   "resumen": "Iluminación de fachadas y accesos, árbol interior y escenografía.",
+  "nota": "Servicio de mano de obra prestado a La Meca S.A.S.",
   "fotos": [
    {
     "f": "buen101",
@@ -934,6 +936,7 @@
   "grupo": "Navidad",
   "nombre": "Salitre Plaza",
   "resumen": "Fachadas de vidrio con cortinas de luz, cúpula iluminada y decoración interior.",
+  "nota": "Servicio de mano de obra prestado a La Meca S.A.S.",
   "fotos": [
    {
     "f": "sali52",
@@ -1089,6 +1092,7 @@
   "grupo": "Navidad",
   "nombre": "Plaza Central",
   "resumen": "Árbol exterior, letras gigantes y escenografía interior.",
+  "nota": "Servicio de mano de obra prestado a La Meca S.A.S.",
   "fotos": [
    {
     "f": "pcen0",
@@ -1244,6 +1248,7 @@
   "grupo": "Navidad",
   "nombre": "Viva",
   "resumen": "Montajes en Barranquilla, Sincelejo y Riohacha.",
+  "nota": "En Viva Barranquilla, servicio de mano de obra prestado a La Meca S.A.S.",
   "fotos": [
    {
     "f": "viva56",
@@ -1399,6 +1404,7 @@
   "grupo": "Navidad",
   "nombre": "Multiplaza Costa Rica",
   "resumen": "Iluminación de fachadas y accesos.",
+  "nota": "Servicio de mano de obra prestado a La Meca S.A.S.",
   "fotos": [
    {
     "f": "cost9",

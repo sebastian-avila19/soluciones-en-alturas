@@ -152,8 +152,9 @@ h3{font-size:clamp(1.8rem,2.6vw,2.6rem)}
 .wall{background:var(--ink);color:#fff;padding-top:var(--gap)}
 .wall-aside{display:grid;justify-items:start;gap:1rem;max-width:24rem}
 .wall-aside p{font-size:1.15rem;font-weight:500}
-.wall-clients{margin-bottom:clamp(2rem,4vw,3.4rem);font-size:clamp(1.25rem,2.2vw,2rem);font-weight:500;line-height:1.3;text-wrap:balance;color:var(--on-ink)}
+.wall-clients{margin-bottom:1rem;font-size:clamp(1.25rem,2.2vw,2rem);font-weight:500;line-height:1.3;text-wrap:balance;color:var(--on-ink)}
 .wall-clients strong{color:var(--taxi);font-weight:700}
+.wall-obra{margin-bottom:clamp(2rem,4vw,3.4rem);color:var(--on-ink)}
 .clients{background:var(--taxi);color:var(--ink);padding-block:clamp(2.6rem,6vw,5.5rem)}
 .clients p{font-stretch:62%;font-weight:700;font-size:clamp(2rem,4.6vw,4.4rem);line-height:1;text-wrap:balance}
 .clients strong{font-weight:850}
@@ -172,6 +173,10 @@ h3{font-size:clamp(1.8rem,2.6vw,2.6rem)}
 .filter-group{margin-top:clamp(1.2rem,2vw,1.7rem);font-size:1rem;font-stretch:100%;font-weight:500;letter-spacing:0;color:var(--text)}
 .filter-group+.project-filters{margin:0}
 .project-summary{color:var(--text);margin:1.4rem 0 1.6rem}
+.project-summary:has(+.obra-nota:not([hidden])){margin-bottom:.35rem}
+.obra-nota{color:var(--text);font-weight:650}
+.project-summary+.obra-nota{margin-bottom:1.6rem}
+.galeria-titulo .obra-nota{margin-top:.35rem;color:inherit}
 .muro{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0;padding:0;list-style:none}
 .muro li{aspect-ratio:4/5;min-width:0}
 .muro li:first-child{position:relative;grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
