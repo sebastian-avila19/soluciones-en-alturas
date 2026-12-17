@@ -1,4 +1,4 @@
-"""Genera las cuatro páginas de servicio usando el encabezado, los íconos y el pie de index.html.
+"""Genera las cinco páginas de servicio usando el encabezado, los íconos y el pie de index.html.
 Uso: python tools/build-servicios.py   (ejecutar tras cambiar index.html o los textos de este archivo)"""
 import json
 import re
@@ -50,6 +50,17 @@ SERVICIOS = [
         clientes='Hacemos montajes navideños para empresas como <strong>La Meca S.A.S.</strong> y <strong>Dream S.A.S.</strong>, y también en contratos propios.',
         faq=[('¿Con cuánta anticipación se debe contratar?', 'Recomendamos contactarnos con varios meses de anticipación para diseñar, producir e instalar en los plazos previstos.'), ('¿Se encargan del desmontaje?', 'Sí. El desmontaje al finalizar la temporada hace parte del servicio.'), ('¿Decoran eventos que no son de Navidad?', 'Sí. También ambientamos eventos corporativos con iluminación y estructuras decorativas.')],
         cta='Planifique la decoración de su próxima temporada'),
+    dict(
+        archivo='paneles-solares-y-electricidad.html', nombre='Mantenimiento eléctrico e instalación de sistemas fotovoltaicos', corto='energía', temas=['electrico'], foto='pag-energia', medidas=(1000, 833),
+        alt='Operario con casco y arnés fijando rieles para paneles solares sobre una cubierta',
+        titulo='Instalación de paneles solares y mantenimiento eléctrico en Bogotá',
+        h1='Mantenimiento eléctrico y sistemas fotovoltaicos',
+        lead='Instalamos paneles solares sobre cubiertas y realizamos mantenimiento de tableros eléctricos e iluminación, con personal certificado para trabajo en alturas.',
+        senales=['Quiere instalar paneles solares en la cubierta', 'El tablero eléctrico requiere revisión o mantenimiento', 'Hay luminarias o conexiones en zonas altas de difícil acceso', 'Se necesita iluminación para una fachada o un evento'],
+        incluye=['Evaluación de la cubierta y de los accesos', 'Fijación de rieles y montaje de paneles', 'Conexión y mediciones eléctricas', 'Trabajo en tableros, protecciones y control de iluminación'],
+        incluye_titulo='Qué hacemos',
+        faq=[('¿Instalan paneles sobre cubiertas de teja?', 'Sí. Fijamos los rieles a la cubierta y sobre ellos montamos los paneles. En las fotos de esta página puede ver el proceso.'), ('¿Qué información necesitan para cotizar?', 'La ubicación del inmueble, fotos de la cubierta y del tablero eléctrico y una descripción de lo que necesita.'), ('¿Se requiere visita técnica?', 'En la mayoría de los casos sí, para medir y evaluar accesos, cubierta y puntos de anclaje. Con fotos podemos dar una primera orientación.')],
+        cta='Solicite la evaluación de su proyecto eléctrico o solar'),
 ]
 
 
@@ -163,7 +174,7 @@ for s in SERVICIOS:
 <div><h2>{s.get('senales_titulo', 'Cuándo se requiere')}</h2><ul class="rules">
 {lista(s['senales'])}
 </ul></div>
-<div><h2>Qué incluye</h2><ul class="rules">
+<div><h2>{s.get('incluye_titulo', 'Qué incluye')}</h2><ul class="rules">
 {lista(s['incluye'])}
 </ul></div>
 </div>

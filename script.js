@@ -576,10 +576,10 @@ if (floatButton && "IntersectionObserver" in window) {
 // Cotización: la foto corresponde al servicio elegido
 const quotePhoto = document.querySelector("[data-quote-photo]");
 if (quotePhoto && form) {
-  const names = ["alto-lavado", "alto-pintura", "alto-cupulas", "alto-navidad", "hero-descenso"];
+  const names = ["alto-lavado", "alto-pintura", "alto-cupulas", "alto-navidad", "alto-energia", "hero-descenso"];
   const select = form.elements["servicio"];
   const sync = () => {
-    const name = names[select.selectedIndex] || names[4];
+    const name = names[select.selectedIndex] || "hero-descenso";
     if (quotePhoto.src.endsWith(`/${name}.webp`)) return;
     quotePhoto.removeAttribute("srcset");
     quotePhoto.src = `assets/sitio/${name}.webp`;

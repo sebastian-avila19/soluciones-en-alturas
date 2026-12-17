@@ -32,7 +32,7 @@ Después abre <http://localhost:4173>.
 **Dominio propio:** reemplazar la dirección actual en `index.html`, `robots.txt` y `BASE` de `tools/build-servicios.py`; luego ejecutar ese script.
 
 - `tools/inline-css.py`: tras editar `styles.css` ejecutar `python tools/inline-css.py` para regenerar el CSS en línea de `index.html` (mejora LCP).
-- `tools/build-servicios.py`: genera las cuatro páginas de servicio y `sitemap.xml` con el encabezado y el pie de `index.html`. Los textos se editan en ese archivo; ejecutarlo tras cambiar `index.html`. No editar esas páginas a mano.
+- `tools/build-servicios.py`: genera las cinco páginas de servicio y `sitemap.xml` con el encabezado y el pie de `index.html`. Los textos se editan en ese archivo; ejecutarlo tras cambiar `index.html`. No editar esas páginas a mano.
 - Diseño: bermellón (`--sun`), verde pino (`--ink`), menta (`--fog`) y amarillo de taxi (`--taxi`), tomados de la foto de portada. Una sola familia tipográfica, Archivo variable (licencia OFL). Todo está en `styles.css`.
 - Movimiento: `movimiento.js` con GSAP 3.15.1, ScrollTrigger y SplitText, alojados en `assets/vendor/` (licencia: https://gsap.com/standard-license; conservar los encabezados). `script.js` los carga solo si la página tiene la clase `gs`, que no se pone con poca memoria, ahorro de datos, movimiento reducido o pantallas muy bajas. Sin GSAP la página queda completa y quieta.
 - Portada: `assets/sitio/calle.webp` (avenida vacía), `v-*.webp` (carros recortados) y `cornisa.webp` (operario y muro). `calle` y `cornisa` deben conservar el mismo encuadre. El pintor de "Cómo trabajamos" es `pintor.webp`.
